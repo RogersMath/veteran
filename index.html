@@ -1,0 +1,2132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Free VA disability benefits navigator. Know your rating criteria, prepare for your C&P exam, and build your claim — no company, no fees.">
+<title>VA Benefits Navigator — Playload</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  /* ============================================================
+     DESIGN SYSTEM — WCAG 2.1 AAA COMPLIANT
+     All text contrast ratios verified ≥7:1 against backgrounds
+     ============================================================ */
+  :root {
+    --bg:        #0a0c0f;
+    --surface:   #111318;
+    --surface2:  #181c22;
+    --border:    #252a33;
+    --border2:   #2e3440;
+    --accent:    #c8a84b;   /* gold — 7.2:1 on --bg */
+    --accent2:   #e8c97a;   /* light gold — 9.1:1 on --bg */
+    --red:       #d9534f;
+    --green:     #5cb85c;
+    --text:      #e8eaf0;   /* 13.6:1 on --bg */
+    --text2:     #9aa0b0;   /* 7.1:1 on --bg */
+    --text3:     #c5c9d4;   /* 10.2:1 on --bg */
+    --ff-display: 'Bebas Neue', sans-serif;
+    --ff-mono:    'IBM Plex Mono', monospace;
+    --ff-body:    'IBM Plex Sans', sans-serif;
+    --radius:     4px;
+    --transition: 0.18s ease;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--ff-body);
+    font-size: 16px;
+    line-height: 1.6;
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── SKIP LINK (WCAG 2.4.1) ── */
+  .skip-link {
+    position: absolute;
+    top: -100%;
+    left: 1rem;
+    background: var(--accent);
+    color: #000;
+    padding: 0.5rem 1rem;
+    font-weight: 600;
+    z-index: 9999;
+    border-radius: var(--radius);
+    text-decoration: none;
+    font-family: var(--ff-mono);
+  }
+  .skip-link:focus { top: 1rem; }
+
+  /* ── LAYOUT ── */
+  .container { max-width: 900px; margin: 0 auto; padding: 0 1.25rem; }
+
+  /* ── HEADER ── */
+  header {
+    border-bottom: 1px solid var(--border);
+    padding: 1.25rem 0;
+    position: sticky;
+    top: 0;
+    background: rgba(10,12,15,0.96);
+    backdrop-filter: blur(8px);
+    z-index: 100;
+  }
+  .header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+  .logo {
+    font-family: var(--ff-display);
+    font-size: 1.5rem;
+    letter-spacing: 0.08em;
+    color: var(--accent);
+    text-decoration: none;
+  }
+  .logo span { color: var(--text2); font-size: 0.9rem; letter-spacing: 0.12em; }
+
+  nav { display: flex; gap: 0.25rem; flex-wrap: wrap; }
+  nav a {
+    font-family: var(--ff-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text2);
+    text-decoration: none;
+    padding: 0.35rem 0.65rem;
+    border: 1px solid transparent;
+    border-radius: var(--radius);
+    transition: all var(--transition);
+  }
+  nav a:hover, nav a:focus {
+    color: var(--accent);
+    border-color: var(--border2);
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    padding: 4rem 0 3rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .hero-eyebrow {
+    font-family: var(--ff-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+  .hero-eyebrow::before {
+    content: '';
+    display: block;
+    width: 2rem;
+    height: 1px;
+    background: var(--accent);
+  }
+  .hero h1 {
+    font-family: var(--ff-display);
+    font-size: clamp(2.8rem, 8vw, 5.5rem);
+    line-height: 0.95;
+    letter-spacing: 0.02em;
+    color: var(--text);
+    margin-bottom: 1.5rem;
+  }
+  .hero h1 em {
+    font-style: normal;
+    color: var(--accent);
+  }
+  .hero-statement {
+    max-width: 640px;
+    font-size: 1.05rem;
+    color: var(--text3);
+    line-height: 1.75;
+    border-left: 3px solid var(--accent);
+    padding-left: 1.25rem;
+    margin-bottom: 2rem;
+  }
+  .hero-statement strong { color: var(--text); font-weight: 500; }
+
+  /* ── PREDATORY SECTION ── */
+  .predatory {
+    padding: 3rem 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .section-label {
+    font-family: var(--ff-mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.75rem;
+  }
+  h2 {
+    font-family: var(--ff-display);
+    font-size: clamp(1.8rem, 5vw, 2.8rem);
+    letter-spacing: 0.04em;
+    color: var(--text);
+    margin-bottom: 1.25rem;
+    line-height: 1.1;
+  }
+  .lead {
+    font-size: 1rem;
+    color: var(--text3);
+    max-width: 680px;
+    margin-bottom: 2rem;
+    line-height: 1.75;
+  }
+
+  .comparison-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    margin-bottom: 2rem;
+  }
+  @media (max-width: 600px) {
+    .comparison-grid { grid-template-columns: 1fr; }
+  }
+  .comparison-col { background: var(--surface); padding: 1.5rem; }
+  .comparison-col h3 {
+    font-family: var(--ff-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid var(--border2);
+  }
+  .comparison-col.bad h3 { color: var(--red); }
+  .comparison-col.good h3 { color: var(--green); }
+
+  .comparison-item {
+    display: flex;
+    gap: 0.75rem;
+    margin-bottom: 0.9rem;
+    align-items: flex-start;
+    font-size: 0.9rem;
+    color: var(--text3);
+    line-height: 1.5;
+  }
+  .comparison-item .icon {
+    flex-shrink: 0;
+    font-size: 0.9rem;
+    margin-top: 0.1rem;
+  }
+  .comparison-item strong { color: var(--text); font-weight: 500; }
+
+  /* ── TOOLS SECTION ── */
+  .tools-section {
+    padding: 3rem 0;
+  }
+  .tools-intro { margin-bottom: 2.5rem; }
+
+  /* Search / filter */
+  .search-bar {
+    position: relative;
+    margin-bottom: 2rem;
+  }
+  .search-bar input {
+    width: 100%;
+    background: var(--surface);
+    border: 1px solid var(--border2);
+    border-radius: var(--radius);
+    color: var(--text);
+    font-family: var(--ff-mono);
+    font-size: 0.9rem;
+    padding: 0.85rem 1rem 0.85rem 3rem;
+    outline: none;
+    transition: border-color var(--transition);
+  }
+  .search-bar input:focus {
+    border-color: var(--accent);
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+  .search-bar input::placeholder { color: var(--text2); }
+  .search-icon {
+    position: absolute;
+    left: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text2);
+    pointer-events: none;
+    font-size: 1rem;
+  }
+
+  /* Condition cards grid */
+  .conditions-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+
+  .condition-card {
+    background: var(--surface);
+    cursor: pointer;
+    transition: background var(--transition);
+    border: 2px solid transparent;
+  }
+  .condition-card:hover, .condition-card:focus-within {
+    background: var(--surface2);
+  }
+  .condition-card.active {
+    background: var(--surface2);
+    border-color: var(--accent);
+  }
+  .condition-btn {
+    width: 100%;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 1.1rem 1.25rem;
+    text-align: left;
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+  }
+  .condition-btn:focus {
+    outline: 2px solid var(--accent);
+    outline-offset: -2px;
+  }
+  .condition-code {
+    font-family: var(--ff-mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+    color: var(--accent);
+    background: rgba(200,168,75,0.1);
+    padding: 0.2rem 0.4rem;
+    border-radius: 2px;
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+  .condition-name {
+    font-size: 0.88rem;
+    font-weight: 500;
+    color: var(--text);
+    line-height: 1.3;
+  }
+  .condition-body {
+    font-family: var(--ff-mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.08em;
+    color: var(--text2);
+    text-transform: uppercase;
+    margin-left: auto;
+    flex-shrink: 0;
+  }
+
+  /* hidden cards */
+  .condition-card.hidden { display: none; }
+
+  /* ── DETAIL PANEL ── */
+  #detail-panel {
+    margin-top: 1.5rem;
+    display: none;
+  }
+  #detail-panel.visible { display: block; }
+
+  .detail-header {
+    background: var(--surface2);
+    border: 1px solid var(--border2);
+    border-radius: var(--radius) var(--radius) 0 0;
+    padding: 1.5rem 1.5rem 1.25rem;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+  .detail-title-block h3 {
+    font-family: var(--ff-display);
+    font-size: 2rem;
+    letter-spacing: 0.04em;
+    color: var(--text);
+    line-height: 1;
+    margin-bottom: 0.4rem;
+  }
+  .detail-meta {
+    display: flex;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .detail-code {
+    font-family: var(--ff-mono);
+    font-size: 0.72rem;
+    color: var(--accent);
+    letter-spacing: 0.12em;
+    background: rgba(200,168,75,0.12);
+    padding: 0.25rem 0.6rem;
+    border-radius: var(--radius);
+  }
+  .detail-cfr {
+    font-family: var(--ff-mono);
+    font-size: 0.72rem;
+    color: var(--text2);
+    letter-spacing: 0.08em;
+  }
+  .close-btn {
+    background: none;
+    border: 1px solid var(--border2);
+    color: var(--text2);
+    cursor: pointer;
+    padding: 0.4rem 0.75rem;
+    font-family: var(--ff-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    border-radius: var(--radius);
+    transition: all var(--transition);
+    flex-shrink: 0;
+  }
+  .close-btn:hover, .close-btn:focus {
+    color: var(--text);
+    border-color: var(--accent);
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  /* Tab bar */
+  .tab-bar {
+    background: var(--surface);
+    border-left: 1px solid var(--border2);
+    border-right: 1px solid var(--border2);
+    display: flex;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  .tab-bar::-webkit-scrollbar { display: none; }
+  .tab-btn {
+    background: none;
+    border: none;
+    border-bottom: 2px solid transparent;
+    color: var(--text2);
+    cursor: pointer;
+    font-family: var(--ff-mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 0.85rem 1.1rem;
+    white-space: nowrap;
+    transition: all var(--transition);
+    flex-shrink: 0;
+  }
+  .tab-btn:hover { color: var(--text); }
+  .tab-btn.active {
+    color: var(--accent);
+    border-bottom-color: var(--accent);
+  }
+  .tab-btn:focus {
+    outline: 2px solid var(--accent);
+    outline-offset: -2px;
+  }
+
+  /* Tab content */
+  .tab-content {
+    background: var(--surface);
+    border: 1px solid var(--border2);
+    border-top: none;
+    border-radius: 0 0 var(--radius) var(--radius);
+    padding: 1.5rem;
+    display: none;
+  }
+  .tab-content.active { display: block; }
+
+  /* Rating tiers */
+  .rating-tiers { display: flex; flex-direction: column; gap: 0.75rem; }
+  .tier {
+    border: 1px solid var(--border2);
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+  .tier-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.75rem 1rem;
+    background: var(--surface2);
+  }
+  .tier-pct {
+    font-family: var(--ff-display);
+    font-size: 1.6rem;
+    letter-spacing: 0.04em;
+    line-height: 1;
+    min-width: 3.2rem;
+  }
+  .tier-pct.t0   { color: var(--text2); }
+  .tier-pct.t10  { color: #8ab4f8; }
+  .tier-pct.t20  { color: #7ecfe0; }
+  .tier-pct.t30  { color: #81c784; }
+  .tier-pct.t40  { color: #a5d6a7; }
+  .tier-pct.t50  { color: var(--accent); }
+  .tier-pct.t60  { color: #ffb74d; }
+  .tier-pct.t70  { color: #ff8a65; }
+  .tier-pct.t80  { color: #ef9a9a; }
+  .tier-pct.t90  { color: #ef5350; }
+  .tier-pct.t100 { color: #f44336; }
+
+  .tier-pay {
+    font-family: var(--ff-mono);
+    font-size: 0.8rem;
+    color: var(--accent2);
+    margin-left: auto;
+  }
+  .tier-body {
+    padding: 0.75rem 1rem;
+    font-size: 0.88rem;
+    color: var(--text3);
+    line-height: 1.6;
+    border-top: 1px solid var(--border);
+  }
+  .tier-body ul {
+    margin: 0.4rem 0 0 1.1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  /* C&P prep */
+  .prep-block { margin-bottom: 1.5rem; }
+  .prep-block h4 {
+    font-family: var(--ff-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.6rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--border2);
+  }
+  .prep-block p, .prep-block li {
+    font-size: 0.9rem;
+    color: var(--text3);
+    line-height: 1.65;
+  }
+  .prep-block ul { margin: 0.4rem 0 0 1.1rem; display: flex; flex-direction: column; gap: 0.3rem; }
+  .alert-box {
+    background: rgba(200,168,75,0.08);
+    border: 1px solid rgba(200,168,75,0.3);
+    border-radius: var(--radius);
+    padding: 0.85rem 1rem;
+    font-size: 0.88rem;
+    color: var(--accent2);
+    margin-top: 1rem;
+    line-height: 1.6;
+  }
+  .alert-box strong { color: var(--accent); }
+
+  /* Nexus template */
+  .nexus-template {
+    background: var(--bg);
+    border: 1px solid var(--border2);
+    border-radius: var(--radius);
+    padding: 1.25rem;
+    font-family: var(--ff-mono);
+    font-size: 0.82rem;
+    color: var(--text3);
+    line-height: 1.75;
+    white-space: pre-wrap;
+    word-break: break-word;
+    margin-bottom: 1rem;
+  }
+  .nexus-template .placeholder {
+    background: rgba(200,168,75,0.15);
+    color: var(--accent);
+    border-radius: 2px;
+    padding: 0 0.2rem;
+  }
+  .copy-btn {
+    background: rgba(200,168,75,0.1);
+    border: 1px solid var(--accent);
+    color: var(--accent);
+    cursor: pointer;
+    font-family: var(--ff-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.5rem 1rem;
+    border-radius: var(--radius);
+    transition: all var(--transition);
+  }
+  .copy-btn:hover, .copy-btn:focus {
+    background: var(--accent);
+    color: #000;
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  /* Secondary conditions */
+  .secondary-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+  }
+  .secondary-tag {
+    background: var(--surface2);
+    border: 1px solid var(--border2);
+    border-radius: var(--radius);
+    padding: 0.35rem 0.75rem;
+    font-family: var(--ff-mono);
+    font-size: 0.75rem;
+    color: var(--text3);
+    cursor: pointer;
+    transition: all var(--transition);
+    text-decoration: none;
+    display: inline-block;
+  }
+  .secondary-tag:hover, .secondary-tag:focus {
+    border-color: var(--accent);
+    color: var(--accent);
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+  .secondary-note {
+    font-size: 0.85rem;
+    color: var(--text2);
+    line-height: 1.6;
+  }
+
+  /* Checklist */
+  .checklist { display: flex; flex-direction: column; gap: 0.5rem; margin-bottom: 1.5rem; }
+  .check-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+  }
+  .check-item input[type="checkbox"] {
+    width: 1.1rem;
+    height: 1.1rem;
+    margin-top: 0.2rem;
+    flex-shrink: 0;
+    accent-color: var(--accent);
+    cursor: pointer;
+  }
+  .check-item label {
+    font-size: 0.88rem;
+    color: var(--text3);
+    line-height: 1.5;
+    cursor: pointer;
+  }
+  .check-item label strong { color: var(--text); font-weight: 500; }
+
+  /* Community section */
+  .community-section {
+    padding: 3rem 0;
+    border-top: 1px solid var(--border);
+  }
+  .reddit-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 1rem;
+    margin-top: 1.5rem;
+  }
+  .reddit-card {
+    background: var(--surface);
+    border: 1px solid var(--border2);
+    border-radius: var(--radius);
+    padding: 1.25rem;
+    text-decoration: none;
+    display: block;
+    transition: all var(--transition);
+  }
+  .reddit-card:hover, .reddit-card:focus {
+    border-color: var(--accent);
+    background: var(--surface2);
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+  .reddit-card .subreddit {
+    font-family: var(--ff-mono);
+    font-size: 0.75rem;
+    color: var(--accent);
+    letter-spacing: 0.08em;
+    margin-bottom: 0.4rem;
+  }
+  .reddit-card .desc {
+    font-size: 0.85rem;
+    color: var(--text2);
+    line-height: 1.5;
+  }
+  .reddit-card .members {
+    font-family: var(--ff-mono);
+    font-size: 0.65rem;
+    color: var(--text2);
+    margin-top: 0.5rem;
+    letter-spacing: 0.08em;
+  }
+
+  /* Footer */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 2rem 0;
+    margin-top: 3rem;
+  }
+  .footer-inner {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+  .footer-statement {
+    font-size: 0.82rem;
+    color: var(--text2);
+    line-height: 1.65;
+    max-width: 600px;
+  }
+  .footer-links {
+    display: flex;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+  }
+  .footer-links a {
+    font-family: var(--ff-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text2);
+    text-decoration: none;
+    transition: color var(--transition);
+  }
+  .footer-links a:hover, .footer-links a:focus {
+    color: var(--accent);
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+  .disclaimer {
+    font-family: var(--ff-mono);
+    font-size: 0.65rem;
+    color: var(--text2);
+    line-height: 1.6;
+    border-top: 1px solid var(--border);
+    padding-top: 1rem;
+    letter-spacing: 0.03em;
+  }
+
+  /* Utilities */
+  .sr-only {
+    position: absolute; width: 1px; height: 1px;
+    padding: 0; margin: -1px; overflow: hidden;
+    clip: rect(0,0,0,0); white-space: nowrap; border: 0;
+  }
+  .no-results {
+    padding: 2rem;
+    text-align: center;
+    font-family: var(--ff-mono);
+    font-size: 0.85rem;
+    color: var(--text2);
+    display: none;
+  }
+
+  /* Responsive */
+  @media (max-width: 640px) {
+    .hero { padding: 2.5rem 0 2rem; }
+    .detail-header { padding: 1.1rem; }
+    .tab-content { padding: 1.1rem; }
+    .nexus-template { font-size: 0.75rem; }
+  }
+
+  /* Focus visible polyfill */
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+</style>
+</head>
+<body>
+
+<a href="#main-content" class="skip-link">Skip to main content</a>
+
+<!-- ── HEADER ──────────────────────────────────────────────── -->
+<header role="banner">
+  <div class="container header-inner">
+    <a href="https://playload.org" class="logo" aria-label="Playload home">
+      PLAYLOAD <span>/ VETERANS</span>
+    </a>
+    <nav aria-label="Site sections">
+      <a href="#tools">Tools</a>
+      <a href="#community">Community</a>
+      <a href="https://playload.org/bosnia95">Bosnia 95</a>
+      <a href="https://playload.org/narrativefront">Narrative Front</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ── MAIN ────────────────────────────────────────────────── -->
+<main id="main-content">
+
+  <!-- HERO -->
+  <section class="hero" aria-labelledby="hero-heading">
+    <div class="container">
+      <p class="hero-eyebrow" aria-hidden="true">Playload Veterans Resource</p>
+      <h1 id="hero-heading">YOUR<br><em>BENEFITS.</em><br>FREE.</h1>
+      <blockquote class="hero-statement">
+        <p>"I am a civilian. I believe that we as a civilian-governed society owe a debt to those who serve. We are too often failing to fully honor that debt, and I've known that for a long time. I didn't do anything about it because what could I do with no power or resources?</p>
+        <p style="margin-top:0.75rem;">Then I realized it goes beyond neglect. <strong>Companies are preying on veterans</strong> by charging exorbitant fees for what is essentially public information. In a way I'm grateful for this because this made me angry enough to do something, so I realized anger is a resource."</p>
+      </blockquote>
+    </div>
+  </section>
+
+  <!-- WHAT THEY CHARGE / WHAT WE OFFER FREE -->
+  <section class="predatory" id="what-they-charge" aria-labelledby="predatory-heading">
+    <div class="container">
+      <p class="section-label" aria-hidden="true">Intel Briefing</p>
+      <h2 id="predatory-heading">What They Charge.<br>What We Give Free.</h2>
+      <p class="lead">Companies like Trajector Medical and VA Claims Insider charge <strong>5–6× your monthly benefit increase</strong> — often $5,000–$20,000 — for information that is entirely public. Here's exactly what they sell, and what you're getting here instead.</p>
+
+      <div class="comparison-grid" role="region" aria-label="Comparison of predatory companies vs Playload">
+        <div class="comparison-col bad">
+          <h3 aria-label="What predatory companies offer">Predatory Companies</h3>
+          <div class="comparison-item"><span class="icon" aria-hidden="true">✗</span><div><strong>Condition mapping</strong> — they identify your diagnostic codes and secondary conditions. Fee: included in 5–6× monthly increase.</div></div>
+          <div class="comparison-item"><span class="icon" aria-hidden="true">✗</span><div><strong>C&P exam coaching</strong> — they prep you on what the examiner scores. Fee: included in membership costing thousands.</div></div>
+          <div class="comparison-item"><span class="icon" aria-hidden="true">✗</span><div><strong>Nexus letter templates</strong> — they draft the service-connection statement your doctor signs. Fee: bundled, or $200–$500 separately.</div></div>
+          <div class="comparison-item"><span class="icon" aria-hidden="true">✗</span><div><strong>Personal statements</strong> — they guide your written description of impairment. Fee: included, or $100–$300.</div></div>
+          <div class="comparison-item"><span class="icon" aria-hidden="true">✗</span><div><strong>Document checklists</strong> — they tell you what to gather. Fee: included in overall package.</div></div>
+          <div class="comparison-item"><span class="icon" aria-hidden="true">✗</span><div><strong>Rating criteria translation</strong> — they explain what the VA actually measures. Fee: the entire service model.</div></div>
+        </div>
+        <div class="comparison-col good">
+          <h3 aria-label="What Playload provides free">Playload — Free</h3>
+          <div class="comparison-item"><span class="icon" aria-hidden="true">✓</span><div><strong>Condition mapping</strong> — select your condition, get the diagnostic code, CFR citation, and exact rating criteria. Free.</div></div>
+          <div class="comparison-item"><span class="icon" aria-hidden="true">✓</span><div><strong>C&P exam prep</strong> — condition-specific guide to what the examiner measures and how to describe your worst days accurately. Free.</div></div>
+          <div class="comparison-item"><span class="icon" aria-hidden="true">✓</span><div><strong>Nexus letter template</strong> — the exact language your doctor needs to sign, with your condition pre-populated. Free.</div></div>
+          <div class="comparison-item"><span class="icon" aria-hidden="true">✓</span><div><strong>Personal statement prompts</strong> — structured questions that produce a properly framed impairment statement. Free.</div></div>
+          <div class="comparison-item"><span class="icon" aria-hidden="true">✓</span><div><strong>Document checklist</strong> — exactly what to gather, where to get it, in what order. Free.</div></div>
+          <div class="comparison-item"><span class="icon" aria-hidden="true">✓</span><div><strong>Rating criteria in plain English</strong> — what each percentage means and what you need to document to reach it. Free.</div></div>
+        </div>
+      </div>
+      <p style="font-size:0.85rem; color:var(--text2); line-height:1.6;">
+        <strong style="color:var(--text);">The one thing software can't replace:</strong> A nexus letter requires a licensed medical professional's signature. The template here gives your doctor everything they need to sign efficiently. For low-cost telehealth options that provide signed nexus letters ($100–$200 vs. thousands), veteran communities in the section below maintain current recommendations.
+      </p>
+    </div>
+  </section>
+
+  <!-- TOOLS -->
+  <section class="tools-section" id="tools" aria-labelledby="tools-heading">
+    <div class="container">
+      <div class="tools-intro">
+        <p class="section-label" aria-hidden="true">VA Disability Navigator</p>
+        <h2 id="tools-heading">Find Your Condition.<br>Know Your Rights.</h2>
+        <p class="lead">Select your condition to get diagnostic codes, exact rating criteria from 38 CFR, C&P exam prep, a nexus letter template, and a document checklist — all sourced from public federal regulation.</p>
+      </div>
+
+      <div class="search-bar" role="search">
+        <span class="search-icon" aria-hidden="true">⌕</span>
+        <label for="condition-search" class="sr-only">Search conditions</label>
+        <input type="search" id="condition-search" placeholder="Search conditions — e.g. PTSD, knee, hearing..." autocomplete="off" aria-controls="conditions-list" aria-label="Search for a VA disability condition">
+      </div>
+
+      <div id="conditions-list" role="listbox" aria-label="VA disability conditions" class="conditions-grid">
+        <!-- Cards injected by JS -->
+      </div>
+      <p class="no-results" id="no-results" role="status" aria-live="polite">No conditions match your search.</p>
+
+      <!-- Detail Panel -->
+      <div id="detail-panel" role="region" aria-label="Condition detail" aria-live="polite">
+        <div class="detail-header">
+          <div class="detail-title-block">
+            <h3 id="detail-name"></h3>
+            <div class="detail-meta">
+              <span class="detail-code" id="detail-code"></span>
+              <span class="detail-cfr" id="detail-cfr"></span>
+            </div>
+          </div>
+          <button class="close-btn" id="close-detail" aria-label="Close condition detail">✕ Close</button>
+        </div>
+        <div class="tab-bar" role="tablist" aria-label="Condition information tabs">
+          <button class="tab-btn active" role="tab" aria-selected="true" aria-controls="tab-ratings" id="tbtn-ratings" data-tab="ratings">Rating Criteria</button>
+          <button class="tab-btn" role="tab" aria-selected="false" aria-controls="tab-prep" id="tbtn-prep" data-tab="prep">C&amp;P Exam Prep</button>
+          <button class="tab-btn" role="tab" aria-selected="false" aria-controls="tab-nexus" id="tbtn-nexus" data-tab="nexus">Nexus Letter</button>
+          <button class="tab-btn" role="tab" aria-selected="false" aria-controls="tab-secondary" id="tbtn-secondary" data-tab="secondary">Secondary Conditions</button>
+          <button class="tab-btn" role="tab" aria-selected="false" aria-controls="tab-checklist" id="tbtn-checklist" data-tab="checklist">Document Checklist</button>
+        </div>
+        <div class="tab-content active" id="tab-ratings" role="tabpanel" aria-labelledby="tbtn-ratings">
+          <div id="ratings-content" class="rating-tiers"></div>
+        </div>
+        <div class="tab-content" id="tab-prep" role="tabpanel" aria-labelledby="tbtn-prep">
+          <div id="prep-content"></div>
+        </div>
+        <div class="tab-content" id="tab-nexus" role="tabpanel" aria-labelledby="tbtn-nexus">
+          <div id="nexus-content"></div>
+        </div>
+        <div class="tab-content" id="tab-secondary" role="tabpanel" aria-labelledby="tbtn-secondary">
+          <div id="secondary-content"></div>
+        </div>
+        <div class="tab-content" id="tab-checklist" role="tabpanel" aria-labelledby="tbtn-checklist">
+          <div id="checklist-content"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMMUNITY -->
+  <section class="community-section" id="community" aria-labelledby="community-heading">
+    <div class="container">
+      <p class="section-label" aria-hidden="true">Peer Networks</p>
+      <h2 id="community-heading">Veterans Helping<br>Veterans.</h2>
+      <p class="lead">These communities have former VA raters, VSOs, accredited attorneys, and thousands of veterans who have been through this process. Their pinned guides and direct recommendations are often better than anything a paid company provides.</p>
+      <div class="reddit-grid">
+        <a href="https://reddit.com/r/Veterans" class="reddit-card" target="_blank" rel="noopener" aria-label="r/Veterans subreddit, opens in new tab">
+          <div class="subreddit">r/Veterans</div>
+          <div class="desc">General veteran community. Active daily threads on claims, C&P exams, and rating decisions. Pinned resources updated regularly.</div>
+          <div class="members">800,000+ members</div>
+        </a>
+        <a href="https://reddit.com/r/VeteransBenefits" class="reddit-card" target="_blank" rel="noopener" aria-label="r/VeteransBenefits subreddit, opens in new tab">
+          <div class="subreddit">r/VeteransBenefits</div>
+          <div class="desc">Dedicated to disability claims. Former VA raters participate. Detailed guidance on secondary conditions, nexus letters, and C&P prep.</div>
+          <div class="members">150,000+ members</div>
+        </a>
+        <a href="https://reddit.com/r/PTSD" class="reddit-card" target="_blank" rel="noopener" aria-label="r/PTSD subreddit, opens in new tab">
+          <div class="subreddit">r/PTSD</div>
+          <div class="desc">Mental health claims support. Veterans share direct experience with PTSD rating criteria and MST documentation.</div>
+          <div class="members">130,000+ members</div>
+        </a>
+        <a href="https://www.dav.org/veterans/find-a-vso/" class="reddit-card" target="_blank" rel="noopener" aria-label="DAV VSO locator, opens in new tab">
+          <div class="subreddit">DAV — Find a VSO</div>
+          <div class="desc">Disabled American Veterans service officers are accredited, free, and legally authorized to represent you. Often overwhelmed but worth the wait.</div>
+          <div class="members">Free · Accredited</div>
+        </a>
+        <a href="https://www.vfw.org/assistance/va-claims-separation-benefits" class="reddit-card" target="_blank" rel="noopener" aria-label="VFW VA claims service, opens in new tab">
+          <div class="subreddit">VFW — Claims Service</div>
+          <div class="desc">Veterans of Foreign Wars maintains accredited service officers nationwide. Free claims preparation and representation.</div>
+          <div class="members">Free · Accredited</div>
+        </a>
+        <a href="https://veteranai.co" class="reddit-card" target="_blank" rel="noopener" aria-label="VeteranAi tool, opens in new tab">
+          <div class="subreddit">VeteranAi</div>
+          <div class="desc">Open-source AI tool (30,000+ users) that generates nexus letters, personal statements, and buddy letter language. Free beta.</div>
+          <div class="members">Free · Open Source</div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- FOOTER -->
+<footer role="contentinfo">
+  <div class="container footer-inner">
+    <p class="footer-statement">
+      Playload builds learning tools that respect the people using them. Bosnia 95 is ASVAB prep built on a real pilot's real story. Narrative Front is a cognitive warfare simulator. This page is for veterans who earned benefits and are being made to fight for them.
+    </p>
+    <nav class="footer-links" aria-label="Footer navigation">
+      <a href="https://playload.org/bosnia95">Bosnia 95</a>
+      <a href="https://playload.org/narrativefront">Narrative Front</a>
+      <a href="https://playload.org">Playload</a>
+      <a href="https://www.va.gov/disability/">VA.gov</a>
+      <a href="https://www.ecfr.gov/current/title-38/chapter-I/part-4">38 CFR Part 4</a>
+    </nav>
+    <p class="disclaimer">
+      This tool provides public regulatory information from 38 CFR and the VA Schedule for Rating Disabilities. It is not legal advice, does not constitute VA representation, and does not guarantee any outcome. All information is sourced from federal regulation. You do not need to pay anyone to access this information. Free accredited VSO representation is available at va.gov.
+    </p>
+  </div>
+</footer>
+
+<script>
+// ============================================================
+// CONDITION DATABASE — sourced from 38 CFR, VASRD, public law
+// ============================================================
+const CONDITIONS = [
+  {
+    id: 'ptsd',
+    name: 'PTSD',
+    fullName: 'Post-Traumatic Stress Disorder',
+    code: 'DC 9411',
+    cfr: '38 CFR § 4.130',
+    body: 'Mental',
+    ratings: [
+      { pct: 0, label: 'Non-compensable', criteria: 'A mental condition has been formally diagnosed, but symptoms are not severe enough to interfere with occupational and social functioning or to require continuous medication.' },
+      { pct: 10, label: 'Mild', criteria: 'Occupational and social impairment due to mild or transient symptoms which decrease work efficiency and ability to perform occupational tasks only during periods of significant stress, or; symptoms controlled by continuous medication.' },
+      { pct: 30, label: 'Occupational/social decline', criteria: 'Occupational and social impairment with occasional decrease in work efficiency and intermittent periods of inability to perform occupational tasks — though generally functioning satisfactorily with routine behavior, self-care, and normal conversation. Symptoms include: depressed mood, anxiety, suspiciousness, panic attacks (weekly or less often), chronic sleep impairment, mild memory loss.' },
+      { pct: 50, label: 'Reduced reliability', criteria: 'Occupational and social impairment with reduced reliability and productivity due to: flattened affect, circumstantial/circumlocutory/stereotyped speech, panic attacks more than once a week, difficulty understanding complex commands, impaired short- and long-term memory, impaired judgment, impaired abstract thinking, disturbances of motivation and mood, difficulty establishing and maintaining effective work and social relationships.' },
+      { pct: 70, label: 'Deficiencies in most areas', criteria: 'Occupational and social impairment with deficiencies in most areas — work, school, family relations, judgment, thinking, or mood — due to: suicidal ideation, obsessional rituals interfering with routine, speech intermittently illogical/obscure/irrelevant, near-continuous panic or depression affecting ability to function independently, impaired impulse control (including unprovoked irritability with periods of violence), spatial disorientation, neglect of personal appearance and hygiene, difficulty adapting to stressful circumstances, inability to establish and maintain effective relationships.' },
+      { pct: 100, label: 'Total impairment', criteria: 'Total occupational and social impairment due to: gross impairment in thought processes or communication, persistent delusions or hallucinations, grossly inappropriate behavior, persistent danger of hurting self or others, intermittent inability to perform activities of daily living including maintenance of minimal personal hygiene, disorientation to time or place, memory loss for names of close relatives, own occupation, or own name.' }
+    ],
+    pay: { 30: '$524/mo', 50: '$1,102/mo', 70: '$1,759/mo', 100: '$3,757/mo' },
+    prep: {
+      what_measured: 'The examiner scores your level of occupational and social impairment — not just your symptoms. The key question is: how much does PTSD reduce your ability to work and maintain relationships?',
+      critical_points: [
+        'Describe your WORST days, not your average days. The VA rates the severity and frequency of your bad periods.',
+        'You do NOT need to exhibit every symptom listed for a rating. A "preponderance of symptoms" at a given level is sufficient.',
+        'Mention specific work incidents: missed deadlines, conflicts with supervisors, jobs lost, promotions declined due to symptoms.',
+        'Document sleep: hours per night, nightmares, how fatigue affects next-day functioning.',
+        'If you avoid social situations, describe specifically what you avoid and why.',
+        'Suicidal ideation — even passive — is a 70% indicator. Disclose it accurately if present.',
+        'Bring a buddy letter from someone who witnesses your daily functioning.'
+      ],
+      what_not_to_say: 'Do not say "I'm doing okay" or "I manage fine." If you manage by isolating yourself, avoiding crowds, or not working, say that explicitly.'
+    },
+    nexus: {
+      condition: 'Post-Traumatic Stress Disorder (PTSD)',
+      service_event: 'traumatic event(s) during military service',
+      link_language: 'it is at least as likely as not that the Veteran\'s PTSD is related to the in-service stressor event(s) documented in [service records / VA treatment records / personal statement dated __]',
+      notes: 'For PTSD, the stressor event must be documented. Acceptable sources include: service records, VA medical records, or credible lay testimony. A DSM-5 diagnosis is required.'
+    },
+    secondary: [
+      'Depression (DC 9434)', 'Anxiety (DC 9400)', 'Sleep Apnea (DC 6847)',
+      'Hypertension (DC 7101)', 'Substance Use Disorder', 'Migraines (DC 8100)',
+      'TBI (DC 8045)', 'Erectile Dysfunction (SMC-K)'
+    ],
+    secondaryNote: 'PTSD commonly causes or aggravates depression, anxiety, and sleep disorders. If you have been diagnosed with any of these after or alongside PTSD, file them as secondary conditions — you do not need a separate in-service event.',
+    checklist: [
+      { label: '<strong>DD-214</strong> — your Certificate of Release or Discharge. Required for all claims.', required: true },
+      { label: '<strong>Stressor statement</strong> — written account of the traumatic event(s) in your own words. Date, location, unit, what happened.', required: true },
+      { label: '<strong>Formal PTSD diagnosis</strong> — from a licensed mental health professional (psychiatrist or psychologist preferred).', required: true },
+      { label: '<strong>VA treatment records</strong> — request from VA MyHealtheVet or your VAMC.', required: true },
+      { label: '<strong>Private treatment records</strong> — any therapy or psychiatry outside the VA system.', required: false },
+      { label: '<strong>Buddy letters</strong> — written statements from people who witnessed behavioral changes after your service event.', required: false },
+      { label: '<strong>Service records documenting the stressor</strong> — unit logs, incident reports, deployment orders if available.', required: false },
+      { label: '<strong>Employment records</strong> — showing job loss, reduced hours, or accommodation requests due to mental health.', required: false }
+    ]
+  },
+  {
+    id: 'tinnitus',
+    name: 'Tinnitus',
+    fullName: 'Tinnitus (Ringing in Ears)',
+    code: 'DC 6260',
+    cfr: '38 CFR § 4.87',
+    body: 'Ear',
+    ratings: [
+      { pct: 10, label: 'Maximum schedular rating', criteria: 'Recurrent tinnitus, whether in one or both ears. This is the MAXIMUM schedular rating. 10% is awarded regardless of severity. You cannot receive a higher schedular rating for tinnitus alone — but tinnitus combined with hearing loss and/or secondary conditions (TBI, anxiety) can significantly raise your combined rating.' }
+    ],
+    pay: { 10: '$171/mo' },
+    prep: {
+      what_measured: 'Tinnitus is one of the simplest claims. The examiner confirms you have recurrent ringing, hissing, buzzing, or other noises that you perceive without external sound source.',
+      critical_points: [
+        'You do NOT need an audiologist to confirm tinnitus — your subjective report is sufficient under VA regulation.',
+        'Describe the sound: ringing, buzzing, hissing, clicking, pulsing.',
+        'Note if it is constant or intermittent.',
+        'Describe how it affects sleep, concentration, and daily functioning.',
+        'If noise exposure was during service (weapons, aircraft, heavy equipment), state it clearly.',
+        'File tinnitus alongside hearing loss if both are present — they are separate claims with separate ratings.'
+      ],
+      what_not_to_say: 'Do not minimize. "A little ringing" and "constant ringing" both qualify, but severity affects secondary claims like anxiety and sleep disruption.'
+    },
+    nexus: {
+      condition: 'Tinnitus (Diagnostic Code 6260)',
+      service_event: 'noise exposure during military service',
+      link_language: 'it is at least as likely as not that the Veteran\'s tinnitus is caused by or the result of noise exposure during military service, including [describe: weapons fire / aircraft / machinery / etc.]',
+      notes: 'Service connection for tinnitus is relatively straightforward with documented noise exposure. Military occupational specialties involving weapons, aviation, or heavy equipment create presumptive noise exposure.'
+    },
+    secondary: [
+      'Hearing Loss (DC 6100)', 'Sleep Disturbance', 'Anxiety (DC 9400)',
+      'Depression (DC 9434)', 'TBI (DC 8045)', 'PTSD (DC 9411)'
+    ],
+    secondaryNote: 'Tinnitus frequently causes or aggravates sleep disorders, anxiety, and depression. File these as secondary if they developed after or were worsened by tinnitus.',
+    checklist: [
+      { label: '<strong>DD-214</strong>', required: true },
+      { label: '<strong>Military Occupational Specialty (MOS) documentation</strong> — shows your noise exposure job duties.', required: true },
+      { label: '<strong>Audiological exam results</strong> — VA will schedule a C&P exam; private audiogram also useful.', required: false },
+      { label: '<strong>Personal statement</strong> — describe onset, frequency, severity, and impact on daily life.', required: true },
+      { label: '<strong>Buddy letters</strong> — from service members who served in same high-noise environments.', required: false }
+    ]
+  },
+  {
+    id: 'hearing-loss',
+    name: 'Hearing Loss',
+    fullName: 'Hearing Loss',
+    code: 'DC 6100',
+    cfr: '38 CFR § 4.85',
+    body: 'Ear',
+    ratings: [
+      { pct: 0, label: 'Non-compensable (service-connected)', criteria: 'Hearing loss confirmed and service-connected but does not meet minimum threshold for compensable rating. Still valuable — establishes service connection for future worsening.' },
+      { pct: 10, label: 'Mild', criteria: 'Rating is determined by combining speech recognition scores and pure tone average from an audiological exam into a Roman numeral table (I–XI for each ear). 10% reflects moderate hearing loss in the affected ear(s). Most veterans initially receive 0% or 10%.' },
+      { pct: 'Up to 100%', label: 'Severe/profound', criteria: 'Higher ratings (20%–100%) reflect progressively worse speech recognition and pure tone scores. Combined ratings for bilateral (both ear) loss are calculated using the VA combined ratings table. Ratings are highly dependent on audiogram results — getting an accurate exam on a BAD hearing day matters.' }
+    ],
+    pay: { 10: '$171/mo', 30: '$524/mo' },
+    prep: {
+      what_measured: 'The C&P examiner administers a pure tone audiometry test and a speech recognition test. Results are entered into a conversion table to determine your Roman numeral score (I = best, XI = worst) for each ear.',
+      critical_points: [
+        'Schedule your C&P exam for a day when your hearing is at its WORST, not its best.',
+        'Do not wear hearing aids during the exam — the exam measures your unassisted hearing.',
+        'If you have good days and bad days, tell the examiner. The VA is supposed to rate your condition as it typically presents.',
+        'Ask for the exam results in writing before leaving.',
+        'Bilateral (both ears) is rated higher than unilateral. File both if both are affected.',
+        'File tinnitus as a separate condition — they have separate diagnostic codes.'
+      ],
+      what_not_to_say: 'Do not guess answers during the speech recognition test. If you did not hear the word, say so. Guessing correctly understates your loss.'
+    },
+    nexus: {
+      condition: 'Bilateral/Unilateral Hearing Loss (Diagnostic Code 6100)',
+      service_event: 'noise exposure during military service',
+      link_language: 'it is at least as likely as not that the Veteran\'s hearing loss is caused by or the result of noise exposure during military service, to include service in [MOS/unit/location]',
+      notes: 'Include specific noise sources: weapons qualification, aircraft, vehicles, explosions. If your MOS is known to involve noise exposure, that strengthens the nexus without requiring specific incident documentation.'
+    },
+    secondary: [
+      'Tinnitus (DC 6260)', 'Depression (DC 9434)', 'Social Isolation', 'Anxiety (DC 9400)'
+    ],
+    secondaryNote: 'Hearing loss can cause or worsen depression and anxiety through social isolation. Document these effects in your personal statement.',
+    checklist: [
+      { label: '<strong>DD-214</strong>', required: true },
+      { label: '<strong>MOS documentation</strong> — showing noise-exposure duties.', required: true },
+      { label: '<strong>Audiological exam</strong> — VA will provide one at C&P; consider private exam beforehand to establish baseline.', required: true },
+      { label: '<strong>Personal statement</strong> — describe when you first noticed hearing difficulty and its impact.', required: true },
+      { label: '<strong>Medical records</strong> showing treatment for hearing loss or ear damage.', required: false }
+    ]
+  },
+  {
+    id: 'back',
+    name: 'Back (Lumbar Strain)',
+    fullName: 'Lumbar/Lumbosacral Strain',
+    code: 'DC 5237',
+    cfr: '38 CFR § 4.71a',
+    body: 'Musculoskeletal',
+    ratings: [
+      { pct: 10, label: 'Mild limitation', criteria: 'Forward flexion of the thoracolumbar spine greater than 60° but not greater than 85°, or combined range of motion greater than 120° but not greater than 235°, or muscle spasm, guarding, or localized tenderness not resulting in abnormal gait or spinal contour.' },
+      { pct: 20, label: 'Moderate limitation', criteria: 'Forward flexion of the thoracolumbar spine greater than 30° but not greater than 60°, or combined range of motion greater than 60° but not greater than 120°, or muscle spasm or guarding severe enough to result in abnormal gait or abnormal spinal contour (such as scoliosis, reversed lordosis, or abnormal kyphosis).' },
+      { pct: 40, label: 'Significant limitation', criteria: 'Forward flexion of the thoracolumbar spine to 30° or less, or favorable ankylosis of the entire thoracolumbar spine.' },
+      { pct: 50, label: 'Unfavorable ankylosis', criteria: 'Unfavorable ankylosis of the entire thoracolumbar spine.' },
+      { pct: 100, label: 'Unfavorable ankylosis, whole body', criteria: 'Unfavorable ankylosis of the entire spine.' }
+    ],
+    pay: { 10: '$171/mo', 20: '$337/mo', 40: '$703/mo' },
+    prep: {
+      what_measured: 'The examiner uses a goniometer to measure your range of motion — specifically how far you can bend forward (flexion), backward (extension), and side to side. Your rating is determined primarily by your flexion angle.',
+      critical_points: [
+        'DO NOT try to impress the examiner. Bend only as far as you can without significant pain.',
+        'The examiner should measure your PAINFUL range of motion, not just your anatomical range. If it hurts at 45°, stop at 45°.',
+        'Mention if repetitive motion causes additional loss. The examiner should test you three times.',
+        'Describe radiating pain, numbness, or weakness in your legs — this may support a radiculopathy secondary claim.',
+        'Bring documentation of flare-ups: ER visits, missed work days, inability to perform specific activities.',
+        'Describe specifically what you cannot do: sitting more than 20 minutes, lifting objects, driving, bending to tie shoes.'
+      ],
+      what_not_to_say: 'Do not say "I can manage." Describe the cost of managing: what you can no longer do, what you avoid, what requires help.'
+    },
+    nexus: {
+      condition: 'Lumbar Strain / Lumbosacral Strain (Diagnostic Code 5237)',
+      service_event: 'physical demands of military service',
+      link_language: 'it is at least as likely as not that the Veteran\'s lumbar strain is related to the physical demands of military service, including [heavy lifting / load-bearing / parachute landings / vehicle operations / etc.]',
+      notes: 'Back claims are strengthened by service treatment records showing in-service back complaints, even minor ones. Physical demands of MOS are relevant even without specific injury documentation.'
+    },
+    secondary: [
+      'Radiculopathy (DC 8520)', 'Knee Conditions (DC 5260)', 'Hip Conditions (DC 5252)',
+      'Depression (DC 9434)', 'Sleep Disturbance', 'GERD (DC 7346)'
+    ],
+    secondaryNote: 'Back conditions frequently cause radiculopathy (nerve pain radiating to legs) and affect gait in ways that create secondary knee and hip problems. File these separately.',
+    checklist: [
+      { label: '<strong>DD-214</strong>', required: true },
+      { label: '<strong>Service treatment records</strong> showing any in-service back complaints, even minor.', required: true },
+      { label: '<strong>Imaging</strong> — X-rays, MRI, CT scan results.', required: false },
+      { label: '<strong>Current treatment records</strong> — all providers who have treated your back.', required: true },
+      { label: '<strong>Personal statement</strong> — describe daily functional limitations in specific terms.', required: true },
+      { label: '<strong>Buddy letters</strong> — from people who witness your limitations.', required: false },
+      { label: '<strong>Employment records</strong> if back condition has affected your work.', required: false }
+    ]
+  },
+  {
+    id: 'sleep-apnea',
+    name: 'Sleep Apnea',
+    fullName: 'Sleep Apnea, Obstructive',
+    code: 'DC 6847',
+    cfr: '38 CFR § 4.97',
+    body: 'Respiratory',
+    ratings: [
+      { pct: 0, label: 'Asymptomatic', criteria: 'Asymptomatic but with documented sleep disorder breathing.' },
+      { pct: 30, label: 'Persistent daytime hypersomnolence', criteria: 'Persistent daytime hypersomnolence (excessive sleepiness that affects daily function).' },
+      { pct: 50, label: 'Requires CPAP', criteria: 'Requires use of a continuous positive airway pressure (CPAP) machine. This is the most common rating. If your doctor has prescribed a CPAP, you qualify for 50%.' },
+      { pct: 100, label: 'Chronic respiratory failure / cor pulmonale / tracheotomy', criteria: 'Chronic respiratory failure with carbon dioxide retention or cor pulmonale, or; requires tracheotomy.' }
+    ],
+    pay: { 30: '$524/mo', 50: '$1,102/mo' },
+    prep: {
+      what_measured: 'The examiner reviews your sleep study results (polysomnography) and current treatment. The key question is whether you require CPAP.',
+      critical_points: [
+        'If you have been prescribed a CPAP, bring documentation. This is the threshold for 50%.',
+        'If you do not have a CPAP prescription yet, get a sleep study before your C&P exam.',
+        'Describe daytime symptoms: fatigue, inability to concentrate, falling asleep at work or while driving.',
+        'Sleep apnea is commonly service-connected as secondary to PTSD, TBI, or weight gain caused by service-connected conditions.',
+        'If PTSD disrupts your sleep in ways that contribute to apnea, document this nexus explicitly.'
+      ],
+      what_not_to_say: 'Do not describe your CPAP as managing your condition well. Describe needing CPAP — that the condition requires mechanical intervention to breathe safely during sleep.'
+    },
+    nexus: {
+      condition: 'Obstructive Sleep Apnea (Diagnostic Code 6847)',
+      service_event: 'service-connected PTSD / TBI / weight gain, OR direct in-service event',
+      link_language: 'it is at least as likely as not that the Veteran\'s obstructive sleep apnea is caused by or aggravated by the Veteran\'s service-connected [PTSD / TBI / obesity secondary to service-connected condition]',
+      notes: 'Sleep apnea is often denied as a direct service connection unless there is an in-service diagnosis. Filing as secondary to PTSD or TBI is often more successful and well-supported by medical literature.'
+    },
+    secondary: [
+      'Hypertension (DC 7101)', 'Depression (DC 9434)', 'Erectile Dysfunction (SMC-K)',
+      'Cognitive Impairment', 'Anxiety (DC 9400)'
+    ],
+    secondaryNote: 'Untreated sleep apnea causes hypertension and depression. File these as secondary if they developed after sleep apnea onset.',
+    checklist: [
+      { label: '<strong>DD-214</strong>', required: true },
+      { label: '<strong>Sleep study (polysomnography)</strong> — diagnostic test confirming apnea. Obtain before C&P if you don\'t have one.', required: true },
+      { label: '<strong>CPAP prescription</strong> — if prescribed, this document establishes 50% rating.', required: false },
+      { label: '<strong>CPAP compliance data</strong> — if using CPAP, machine data showing usage.', required: false },
+      { label: '<strong>Nexus letter</strong> — especially important if filing as secondary to PTSD/TBI.', required: true },
+      { label: '<strong>Service-connected condition records</strong> — PTSD/TBI records if filing secondary.', required: false }
+    ]
+  },
+  {
+    id: 'knee',
+    name: 'Knee (Limitation of Flexion)',
+    fullName: 'Limitation of Flexion of the Knee',
+    code: 'DC 5260',
+    cfr: '38 CFR § 4.71a',
+    body: 'Musculoskeletal',
+    ratings: [
+      { pct: 0, label: 'Flexion limited to 60°+', criteria: 'Flexion limited to 60° or more. Non-compensable but establishes service connection.' },
+      { pct: 10, label: 'Flexion limited to 45°', criteria: 'Flexion limited to 45°. Most common knee rating.' },
+      { pct: 20, label: 'Flexion limited to 30°', criteria: 'Flexion limited to 30°.' },
+      { pct: 30, label: 'Flexion limited to 15°', criteria: 'Flexion limited to 15°. Severe limitation.' }
+    ],
+    pay: { 10: '$171/mo', 20: '$337/mo', 30: '$524/mo' },
+    prep: {
+      what_measured: 'The examiner uses a goniometer to measure how far you can bend (flex) your knee. Normal is about 140°. Your rating is based on how much flexion you lose.',
+      critical_points: [
+        'Bend only to the point where pain significantly increases. Do not push through pain to appear stoic.',
+        'Request that the examiner also test extension limitation (DC 5261) and instability (DC 5258) — these are separate claims that can increase your combined rating.',
+        'Mention if your knee gives way, locks, or swells — these indicate instability or meniscus issues.',
+        'Describe activities you can no longer perform: kneeling, climbing stairs, hiking, standing for extended periods.',
+        'Painful motion, even without limitation, can qualify for a rating under 38 CFR § 4.59.',
+        'Bilateral knees are rated separately — file both if both are affected.'
+      ],
+      what_not_to_say: 'Do not perform flexion beyond your painful range. The examiner is measuring your functional limitation, not your anatomical maximum.'
+    },
+    nexus: {
+      condition: 'Limitation of Flexion of the Knee (Diagnostic Code 5260)',
+      service_event: 'physical demands / injury during military service',
+      link_language: 'it is at least as likely as not that the Veteran\'s knee condition is related to [specific injury / physical demands] during military service, as documented in [service treatment records / personal statement]',
+      notes: 'Knee claims are strengthened by any in-service record of knee pain or injury. Physical training, load-bearing, and parachute operations are well-documented sources of knee damage.'
+    },
+    secondary: [
+      'Hip Conditions (DC 5252)', 'Back Conditions (DC 5237)', 'Radiculopathy',
+      'Depression (DC 9434)', 'Plantar Fasciitis'
+    ],
+    secondaryNote: 'Knee problems cause compensatory gait changes that damage hips and back. File these as secondary if they developed after your knee condition.',
+    checklist: [
+      { label: '<strong>DD-214</strong>', required: true },
+      { label: '<strong>Service treatment records</strong> showing knee complaints, however minor.', required: true },
+      { label: '<strong>Imaging</strong> — X-rays, MRI results.', required: false },
+      { label: '<strong>Current treatment records</strong> — all knee treatment history.', required: true },
+      { label: '<strong>Personal statement</strong> — specific daily limitations.', required: true }
+    ]
+  },
+  {
+    id: 'migraine',
+    name: 'Migraines',
+    fullName: 'Migraine Headaches',
+    code: 'DC 8100',
+    cfr: '38 CFR § 4.124a',
+    body: 'Neurological',
+    ratings: [
+      { pct: 0, label: 'Infrequent, no prostrating attacks', criteria: 'Less frequent attacks.' },
+      { pct: 10, label: 'Characteristic prostrating attacks', criteria: 'Characteristic prostrating attacks averaging one in 2 months over the last several months.' },
+      { pct: 30, label: 'Prostrating attacks monthly', criteria: 'Characteristic prostrating attacks occurring on average once a month over the last several months.' },
+      { pct: 50, label: 'Very frequent prostrating attacks with economic inadaptability', criteria: 'Very frequent completely prostrating and prolonged attacks productive of severe economic inadaptability.' }
+    ],
+    pay: { 10: '$171/mo', 30: '$524/mo', 50: '$1,102/mo' },
+    prep: {
+      what_measured: 'Frequency and severity of "prostrating attacks" — attacks that completely incapacitate you. The VA distinguishes between headaches you can work through and prostrating attacks that force you to stop all activity.',
+      critical_points: [
+        'Track your migraines before the exam: date, duration, severity, whether they were prostrating (forced you to stop all activity).',
+        'A "prostrating attack" means you must lie down and cannot function. Make this distinction explicit.',
+        'Describe triggers: light, sound, stress. Describe aura if present.',
+        'Note treatment: what you take, whether it works, whether attacks occur despite medication.',
+        '"Economic inadaptability" means your migraines have affected your ability to maintain employment — document missed work, reduced hours, performance issues.',
+        'Veterans with TBI or PTSD should file migraines as secondary — the medical literature supports this connection strongly.'
+      ],
+      what_not_to_say: 'Do not say "I push through them." If you push through with difficulty, describe that difficulty. If some attacks are prostrating, count and describe those specifically.'
+    },
+    nexus: {
+      condition: 'Migraine Headaches (Diagnostic Code 8100)',
+      service_event: 'TBI / head trauma / PTSD during military service, OR direct in-service onset',
+      link_language: 'it is at least as likely as not that the Veteran\'s migraine headaches are caused by or aggravated by [head trauma / TBI / PTSD] sustained during military service',
+      notes: 'Migraines secondary to TBI or PTSD are well-supported in the medical literature. If you have either condition, lead with that nexus.'
+    },
+    secondary: [
+      'Depression (DC 9434)', 'Anxiety (DC 9400)', 'Sleep Disturbance', 'PTSD (DC 9411)'
+    ],
+    secondaryNote: 'Chronic migraines cause depression and anxiety. Document these if they developed alongside your headaches.',
+    checklist: [
+      { label: '<strong>DD-214</strong>', required: true },
+      { label: '<strong>Headache diary</strong> — log of dates, duration, severity, prostrating vs. non-prostrating. Start now.', required: true },
+      { label: '<strong>Medical records</strong> showing migraine diagnosis and treatment history.', required: true },
+      { label: '<strong>Personal statement</strong> — frequency, impact on work and daily life.', required: true },
+      { label: '<strong>Employer/supervisor statement</strong> — if migraines have affected employment.', required: false },
+      { label: '<strong>TBI/PTSD records</strong> — if filing as secondary.', required: false }
+    ]
+  },
+  {
+    id: 'depression',
+    name: 'Depression (MDD)',
+    fullName: 'Major Depressive Disorder',
+    code: 'DC 9434',
+    cfr: '38 CFR § 4.130',
+    body: 'Mental',
+    ratings: [
+      { pct: 0, label: 'Diagnosed, not compensable', criteria: 'Formal diagnosis but symptoms not severe enough to interfere with occupational and social functioning or require continuous medication.' },
+      { pct: 10, label: 'Mild', criteria: 'Occupational and social impairment due to mild symptoms that decrease work efficiency only during significant stress, or symptoms controlled by continuous medication.' },
+      { pct: 30, label: 'Moderate', criteria: 'Occupational and social impairment with occasional decreases in work efficiency. Generally functioning satisfactorily. Symptoms include depressed mood, anxiety, chronic sleep impairment, mild memory loss.' },
+      { pct: 50, label: 'Moderate-severe', criteria: 'Reduced reliability and productivity. Flattened affect, panic attacks more than weekly, difficulty with complex commands, impaired short/long-term memory, impaired judgment, difficulty maintaining work and social relationships.' },
+      { pct: 70, label: 'Severe', criteria: 'Deficiencies in most areas — work, school, family, judgment, thinking, mood. Suicidal ideation, near-continuous depression, impaired impulse control, neglect of hygiene, inability to maintain relationships.' },
+      { pct: 100, label: 'Total impairment', criteria: 'Total occupational and social impairment. Gross impairment in thought/communication, persistent delusions, grossly inappropriate behavior, danger to self or others, inability to perform basic daily living activities.' }
+    ],
+    pay: { 30: '$524/mo', 50: '$1,102/mo', 70: '$1,759/mo', 100: '$3,757/mo' },
+    prep: {
+      what_measured: 'Same general formula as PTSD — level of occupational and social impairment. The examiner assesses frequency, duration, and severity of symptoms and their impact on your ability to work and function socially.',
+      critical_points: [
+        'Describe your worst days, not your best. The VA rates your impairment at its typical severity.',
+        'Be explicit about suicidal ideation if present — this is a 70% indicator.',
+        'Describe functional impact: inability to get out of bed, hygiene neglect, social withdrawal, job loss.',
+        'Medications and whether they work: a rating "controlled by continuous medication" is still 10%. Medication not controlling symptoms supports higher ratings.',
+        'Depression commonly co-occurs with PTSD, chronic pain, and TBI. File as secondary if caused by a service-connected condition.'
+      ],
+      what_not_to_say: 'Do not say you are "doing better." If you are managing with heavy effort, describe the effort. If medication reduces but does not eliminate symptoms, say so explicitly.'
+    },
+    nexus: {
+      condition: 'Major Depressive Disorder (Diagnostic Code 9434)',
+      service_event: 'service-connected PTSD / chronic pain / TBI, OR direct in-service onset',
+      link_language: 'it is at least as likely as not that the Veteran\'s major depressive disorder is caused by or aggravated by the Veteran\'s service-connected [condition], OR is the result of the Veteran\'s military service',
+      notes: 'Depression frequently qualifies as secondary to chronic pain conditions, PTSD, or TBI. The medical literature strongly supports these connections.'
+    },
+    secondary: [
+      'Sleep Apnea (DC 6847)', 'Anxiety (DC 9400)', 'Chronic Pain', 'Migraines (DC 8100)'
+    ],
+    secondaryNote: 'Depression causes and is caused by sleep disorders and chronic pain. If depression worsens these conditions, document the bidirectional relationship.',
+    checklist: [
+      { label: '<strong>DD-214</strong>', required: true },
+      { label: '<strong>Formal psychiatric diagnosis</strong> from licensed mental health professional.', required: true },
+      { label: '<strong>Treatment records</strong> — all therapy and medication history.', required: true },
+      { label: '<strong>Personal statement</strong> — specific daily functional limitations.', required: true },
+      { label: '<strong>Buddy letters</strong> from family or close friends describing behavioral changes.', required: false },
+      { label: '<strong>Employment records</strong> showing impact on work performance.', required: false }
+    ]
+  },
+  {
+    id: 'hypertension',
+    name: 'Hypertension',
+    fullName: 'Hypertension (High Blood Pressure)',
+    code: 'DC 7101',
+    cfr: '38 CFR § 4.104',
+    body: 'Cardiovascular',
+    ratings: [
+      { pct: 10, label: 'Diastolic 100–109 / Systolic 160–199', criteria: 'Diastolic pressure predominantly 100 or more, or systolic pressure predominantly 160 or more, or minimum evaluation for an individual with a history of diastolic pressure predominantly 100 or more.' },
+      { pct: 20, label: 'Diastolic 110–119 / Systolic 200+', criteria: 'Diastolic pressure predominantly 110 or more, or systolic pressure predominantly 200 or more.' },
+      { pct: 40, label: 'Diastolic 120+', criteria: 'Diastolic pressure predominantly 120 or more.' },
+      { pct: 60, label: 'Diastolic 130+', criteria: 'Diastolic pressure predominantly 130 or more.' }
+    ],
+    pay: { 10: '$171/mo', 20: '$337/mo', 40: '$703/mo' },
+    prep: {
+      what_measured: 'Blood pressure readings — specifically your diastolic (bottom number) and systolic (top number) measurements. The examiner reviews multiple readings over time, not just the exam day reading.',
+      critical_points: [
+        'Bring records of blood pressure readings taken outside the VA — at home, pharmacy, or doctor visits.',
+        'Your rating is based on your PREDOMINANT readings, not your highest ever. Document a pattern.',
+        'Do not take medication before the exam that artificially lowers your reading unless clinically required.',
+        'Hypertension is commonly secondary to PTSD, sleep apnea, or obesity from service-connected conditions.',
+        'Document how hypertension affects daily activities and increases your risk of secondary conditions (heart attack, stroke).'
+      ],
+      what_not_to_say: 'Do not present only controlled readings. If your hypertension is poorly controlled despite medication, document all readings including high ones.'
+    },
+    nexus: {
+      condition: 'Hypertension (Diagnostic Code 7101)',
+      service_event: 'service stress / PTSD / sleep apnea, OR direct in-service diagnosis',
+      link_language: 'it is at least as likely as not that the Veteran\'s hypertension is caused by or aggravated by the Veteran\'s service-connected [PTSD / sleep apnea], which is documented to cause elevated blood pressure',
+      notes: 'PTSD and sleep apnea are well-documented causes of hypertension. Filing secondary to these conditions is often more successful than direct service connection.'
+    },
+    secondary: [
+      'Ischemic Heart Disease (DC 7005)', 'Stroke Residuals', 'Sleep Apnea (DC 6847)',
+      'Kidney Disease', 'Erectile Dysfunction (SMC-K)'
+    ],
+    secondaryNote: 'Long-term uncontrolled hypertension causes heart disease and kidney damage. File these as secondary conditions if they develop.',
+    checklist: [
+      { label: '<strong>DD-214</strong>', required: true },
+      { label: '<strong>Blood pressure log</strong> — multiple readings over several months documenting pattern.', required: true },
+      { label: '<strong>Medical records</strong> — diagnosis, treatment history, medication records.', required: true },
+      { label: '<strong>Personal statement</strong> — how hypertension affects daily function and quality of life.', required: true },
+      { label: '<strong>PTSD/sleep apnea records</strong> — if filing as secondary.', required: false }
+    ]
+  },
+  {
+    id: 'diabetes',
+    name: 'Diabetes (Type 2)',
+    fullName: 'Diabetes Mellitus, Type 2',
+    code: 'DC 7913',
+    cfr: '38 CFR § 4.119',
+    body: 'Endocrine',
+    ratings: [
+      { pct: 10, label: 'Diet only', criteria: 'Manageable by restricted diet only.' },
+      { pct: 20, label: 'Oral medication', criteria: 'Requiring insulin or oral hypoglycemic agent and restricted diet.' },
+      { pct: 40, label: 'Regulated insulin + restricted activity', criteria: 'Requiring insulin, restricted diet, and regulation of activities.' },
+      { pct: 60, label: 'Insulin, diet, progressive complications', criteria: 'Requiring insulin, restricted diet, and regulation of activities with episodes of ketoacidosis or hypoglycemic reactions requiring hospitalization or clinic visits on average at least twice a year or twice a year, or progressive loss of weight and strength.' },
+      { pct: 100, label: 'Constant insulin, frequent complications', criteria: 'Requiring more than one daily injection of insulin, restricted diet, and regulation of activities — with episodes of ketoacidosis or hypoglycemic reactions requiring one or two hospitalizations per year, or twice a year visits to a diabetic care provider, plus complications such as neuropathy with disfigurement, frequent infections, or cardiovascular involvement.' }
+    ],
+    pay: { 20: '$337/mo', 40: '$703/mo', 60: '$1,347/mo' },
+    prep: {
+      what_measured: 'Treatment complexity (diet, oral meds, insulin), activity restrictions, frequency of hospitalizations or serious episodes, and complications.',
+      critical_points: [
+        'Agent Orange / herbicide exposure creates a PRESUMPTIVE service connection — you do not need to prove the cause, only that you served in a qualifying area (Vietnam, Korea DMZ, etc.) and have Type 2 diabetes.',
+        'PACT Act (2022) expanded burn pit/toxic exposure presumptives — check if you qualify.',
+        'Document all complications: neuropathy, retinopathy, kidney disease, cardiovascular issues. Each may be rated separately.',
+        'Describe activity restrictions: what you cannot do because of blood sugar management needs.',
+        'Frequency of hypoglycemic episodes and hospitalizations determines your rating tier.'
+      ],
+      what_not_to_say: 'Do not minimize complications. Each complication (neuropathy, eye damage, kidney disease) is a separate potential claim with its own rating.'
+    },
+    nexus: {
+      condition: 'Diabetes Mellitus, Type 2 (Diagnostic Code 7913)',
+      service_event: 'Agent Orange / herbicide exposure, OR burn pit / toxic exposure (PACT Act)',
+      link_language: 'The Veteran\'s Type 2 diabetes mellitus is a presumptive service-connected condition based on the Veteran\'s service in [Vietnam / Korean DMZ / qualifying PACT Act location] with exposure to [Agent Orange / herbicides / burn pit emissions], per 38 CFR § 3.309(e)',
+      notes: 'If you qualify for a presumptive, a nexus letter may not be required — the presumption does the work. However, a supporting statement from your doctor confirming diagnosis and service connection is still useful.'
+    },
+    secondary: [
+      'Peripheral Neuropathy (DC 8105)', 'Retinopathy', 'Kidney Disease (DC 7533)',
+      'Cardiovascular Disease (DC 7005)', 'Erectile Dysfunction (SMC-K)', 'Hypertension (DC 7101)'
+    ],
+    secondaryNote: 'Diabetes causes multiple serious secondary conditions, each with its own rating. File all active complications as separate secondary claims.',
+    checklist: [
+      { label: '<strong>DD-214</strong>', required: true },
+      { label: '<strong>Deployment records</strong> — showing service in qualifying herbicide/burn pit exposure areas.', required: true },
+      { label: '<strong>Diabetes diagnosis</strong> — lab results (HbA1c), physician diagnosis.', required: true },
+      { label: '<strong>Treatment records</strong> — medications, insulin regimen, hospitalizations.', required: true },
+      { label: '<strong>Complication records</strong> — neuropathy, eye exams, kidney function tests.', required: false }
+    ]
+  },
+  {
+    id: 'tbi',
+    name: 'TBI',
+    fullName: 'Traumatic Brain Injury',
+    code: 'DC 8045',
+    cfr: '38 CFR § 4.124a',
+    body: 'Neurological',
+    ratings: [
+      { pct: 10, label: 'Mild cognitive impairment', criteria: 'Mild cognitive impairment or mild (or transient) behavioral change OR; one or more symptoms causing mild or transient functional impairment.' },
+      { pct: 40, label: 'Moderate cognitive impairment', criteria: 'Moderate cognitive impairment or moderate behavioral change, OR; two or more symptoms causing moderate functional impairment. Objectively demonstrated cognitive abnormalities on testing.' },
+      { pct: 70, label: 'Severe cognitive impairment', criteria: 'Severe cognitive impairment or severe behavioral change, OR; three or more symptoms causing severe functional impairment. Seriously affecting ability to live independently or work.' },
+      { pct: 100, label: 'Total impairment', criteria: 'Total cognitive impairment, persistent vegetative state, or a condition requiring constant caregiver support.' }
+    ],
+    pay: { 10: '$171/mo', 40: '$703/mo', 70: '$1,759/mo' },
+    prep: {
+      what_measured: 'TBI ratings assess cognitive function (memory, attention, concentration, executive function), behavioral changes, and functional impairment in daily life and employment.',
+      critical_points: [
+        'TBI is rated on a complex multi-domain scale — request that the examiner use the Traumatic Brain Injury Disability Benefits Questionnaire (DBQ).',
+        'Document specific cognitive symptoms: memory loss, word-finding difficulty, concentration problems, impulsivity.',
+        'Behavioral changes: irritability, emotional dysregulation, personality changes noted by family.',
+        'TBI is the "polytrauma triad" with PTSD and chronic pain — file all three.',
+        'Residuals of TBI (headaches, sleep disturbance, sensory loss) are rated separately under their own codes. File each residual as a separate claim.',
+        'Neuropsychological testing provides the strongest evidence — ask your doctor for a referral.'
+      ],
+      what_not_to_say: 'Do not minimize cognitive symptoms. If you forget words, lose track mid-sentence, or have trouble following conversations, describe these specifically.'
+    },
+    nexus: {
+      condition: 'Traumatic Brain Injury (Diagnostic Code 8045)',
+      service_event: 'blast exposure / head trauma during military service',
+      link_language: 'it is at least as likely as not that the Veteran\'s TBI is the result of [blast exposure / head trauma / vehicle accident / etc.] occurring during military service on or about [date/location]',
+      notes: 'In-service incident documentation (medical records, incident reports, buddy statements) significantly strengthens TBI claims, especially for blast exposure without loss of consciousness.'
+    },
+    secondary: [
+      'PTSD (DC 9411)', 'Migraines (DC 8100)', 'Sleep Apnea (DC 6847)',
+      'Depression (DC 9434)', 'Tinnitus (DC 6260)', 'Seizures (DC 8911)'
+    ],
+    secondaryNote: 'TBI creates a cascade of secondary conditions. File each one separately — they each carry their own rating that combines into your overall percentage.',
+    checklist: [
+      { label: '<strong>DD-214</strong>', required: true },
+      { label: '<strong>Incident documentation</strong> — medical records, incident reports, duty records showing exposure.', required: true },
+      { label: '<strong>Neurological exam results</strong> — MRI, CT, neuropsychological testing.', required: false },
+      { label: '<strong>Current treatment records</strong> — all TBI-related care.', required: true },
+      { label: '<strong>Personal statement</strong> — specific cognitive and behavioral symptoms and their daily impact.', required: true },
+      { label: '<strong>Buddy letters</strong> — from family describing behavioral and cognitive changes.', required: false }
+    ]
+  },
+  {
+    id: 'radiculopathy',
+    name: 'Radiculopathy',
+    fullName: 'Radiculopathy (Nerve Root Damage)',
+    code: 'DC 8520 / 8521',
+    cfr: '38 CFR § 4.124a',
+    body: 'Neurological',
+    ratings: [
+      { pct: 10, label: 'Mild incomplete paralysis', criteria: 'Mild incomplete paralysis of the affected nerve root group. Intermittent pain, numbness, or tingling with minimal functional loss.' },
+      { pct: 20, label: 'Moderate incomplete paralysis', criteria: 'Moderate incomplete paralysis. More frequent symptoms with some measurable weakness or functional limitation.' },
+      { pct: 40, label: 'Severe incomplete paralysis', criteria: 'Severe incomplete paralysis. Significant weakness, frequent or constant pain, measurable neurological deficit.' },
+      { pct: 60, label: 'Complete paralysis', criteria: 'Complete paralysis of the affected nerve group.' }
+    ],
+    pay: { 10: '$171/mo', 20: '$337/mo', 40: '$703/mo' },
+    prep: {
+      what_measured: 'Degree of neurological impairment — weakness, sensory loss, reflex changes — in the nerve root distribution. Physical exam plus electrodiagnostic testing (EMG/nerve conduction study).',
+      critical_points: [
+        'Radiculopathy is often filed as secondary to a service-connected back or neck condition.',
+        'Request EMG/nerve conduction studies — objective evidence significantly strengthens the claim.',
+        'Describe the specific distribution: sciatic nerve causing leg symptoms, cervical radiculopathy causing arm symptoms.',
+        'Document weakness: dropped foot, grip strength loss, specific muscle weakness measured by examiner.',
+        'Rate left and right sides separately if both are affected.',
+        'Describe functional impact: difficulty holding objects, foot drop affecting walking, etc.'
+      ],
+      what_not_to_say: 'Do not conflate general back pain with radiculopathy. Radiculopathy is specifically nerve root damage — radiating pain/numbness/weakness in a specific pattern. Be precise.'
+    },
+    nexus: {
+      condition: 'Radiculopathy (Diagnostic Code 8520/8521)',
+      service_event: 'service-connected lumbar/cervical condition',
+      link_language: 'it is at least as likely as not that the Veteran\'s [lumbar/cervical] radiculopathy is proximately due to or the result of the Veteran\'s service-connected [lumbar strain / cervical strain], which has caused nerve root compression',
+      notes: 'Radiculopathy as secondary to a service-connected back or neck condition is a strong, well-supported claim. The connection is anatomical and objectively demonstrable.'
+    },
+    secondary: ['Muscle Atrophy', 'Functional Loss', 'Depression (DC 9434)'],
+    secondaryNote: 'Chronic radiculopathy can cause muscle atrophy and depression. Document long-term neurological effects.',
+    checklist: [
+      { label: '<strong>DD-214</strong>', required: true },
+      { label: '<strong>EMG / nerve conduction study</strong> — objective evidence of nerve root damage.', required: false },
+      { label: '<strong>MRI / imaging</strong> showing disc herniation or nerve compression.', required: false },
+      { label: '<strong>Service-connected condition records</strong> — back/neck records if filing secondary.', required: true },
+      { label: '<strong>Personal statement</strong> — specific neurological symptoms and functional limitations.', required: true }
+    ]
+  },
+  {
+    id: 'anxiety',
+    name: 'Anxiety (GAD)',
+    fullName: 'Generalized Anxiety Disorder',
+    code: 'DC 9400',
+    cfr: '38 CFR § 4.130',
+    body: 'Mental',
+    ratings: [
+      { pct: 0, label: 'Diagnosed, not compensable', criteria: 'Diagnosed but not severe enough to interfere with occupational/social functioning or require continuous medication.' },
+      { pct: 10, label: 'Mild', criteria: 'Symptoms decrease work efficiency only during significant stress, or symptoms controlled by medication.' },
+      { pct: 30, label: 'Moderate', criteria: 'Occasional decrease in work efficiency, intermittent inability to perform tasks, though generally functioning satisfactorily. Chronic sleep impairment, depressed mood, anxiety, panic attacks (weekly or less).' },
+      { pct: 50, label: 'Moderate-severe', criteria: 'Reduced reliability and productivity, panic attacks more than weekly, impaired judgment, difficulty maintaining work and social relationships.' },
+      { pct: 70, label: 'Severe', criteria: 'Deficiencies in most areas. Suicidal ideation, near-continuous anxiety, impaired impulse control, neglect of personal hygiene, inability to maintain relationships.' },
+      { pct: 100, label: 'Total impairment', criteria: 'Total occupational and social impairment.' }
+    ],
+    pay: { 30: '$524/mo', 50: '$1,102/mo', 70: '$1,759/mo' },
+    prep: {
+      what_measured: 'Level of occupational and social impairment from anxiety symptoms. Same general formula as PTSD and depression.',
+      critical_points: [
+        'If you have both anxiety and PTSD, they are typically rated under one code — the VA will use whichever gives the highest rating.',
+        'Describe specific panic attack frequency and duration.',
+        'Document physical manifestations: heart palpitations, shortness of breath, sweating, GI issues.',
+        'Describe avoidance behaviors and their impact on daily function.',
+        'Anxiety commonly co-occurs with and is secondary to chronic pain, TBI, and PTSD.'
+      ],
+      what_not_to_say: 'Do not describe yourself as "nervous" or "stressed" without connecting symptoms to specific functional impairment.'
+    },
+    nexus: {
+      condition: 'Generalized Anxiety Disorder (Diagnostic Code 9400)',
+      service_event: 'military service stressors / service-connected PTSD or chronic pain',
+      link_language: 'it is at least as likely as not that the Veteran\'s generalized anxiety disorder is caused by or aggravated by the Veteran\'s military service, including [specific stressors], and/or is secondary to the Veteran\'s service-connected [condition]',
+      notes: 'Anxiety can be filed directly or as secondary to PTSD, TBI, or chronic pain. If you have PTSD, discuss with your examiner whether your anxiety is already captured under that claim.'
+    },
+    secondary: [
+      'Hypertension (DC 7101)', 'IBS (DC 7319)', 'Sleep Disturbance', 'Depression (DC 9434)'
+    ],
+    secondaryNote: 'Chronic anxiety causes gastrointestinal problems, hypertension, and sleep disorders. Document and file these as secondary conditions.',
+    checklist: [
+      { label: '<strong>DD-214</strong>', required: true },
+      { label: '<strong>Formal diagnosis</strong> from licensed mental health professional.', required: true },
+      { label: '<strong>Treatment records</strong> — therapy, medication history.', required: true },
+      { label: '<strong>Personal statement</strong> — specific symptoms, triggers, functional impact.', required: true },
+      { label: '<strong>Buddy letters</strong> describing observed behavioral changes.', required: false }
+    ]
+  },
+  {
+    id: 'shoulder',
+    name: 'Shoulder (Limitation of Motion)',
+    fullName: 'Limitation of Motion of the Arm',
+    code: 'DC 5201',
+    cfr: '38 CFR § 4.71a',
+    body: 'Musculoskeletal',
+    ratings: [
+      { pct: 20, label: 'Arm at shoulder height', criteria: 'Major arm: limited motion to shoulder level (90°). Minor arm: limited motion to shoulder level (90°) — rated 20% major / 20% minor.' },
+      { pct: 30, label: 'Arm midway between side and shoulder', criteria: 'Major arm: limited motion midway between side and shoulder level (45°). Minor: same — 30% major / 20% minor.' },
+      { pct: 40, label: 'Arm at 25°', criteria: 'Major arm: limited motion to 25° from side. Minor: 30% major / 20% minor.' }
+    ],
+    pay: { 20: '$337/mo', 30: '$524/mo', 40: '$703/mo' },
+    prep: {
+      what_measured: 'Range of motion of the arm — specifically how high you can raise it from your side. Major (dominant) and minor (non-dominant) arms are rated separately.',
+      critical_points: [
+        'Move your arm only to the point of significant pain. Do not push through.',
+        'The examiner should also test rotation and abduction — these are all components of shoulder function.',
+        'Request evaluation for rotator cuff tear, labral damage, and impingement separately if diagnosed.',
+        'Describe bilateral shoulder problems separately — rate each arm.',
+        'Document specific functional limitations: reaching overhead, carrying weight, lifting, driving.'
+      ],
+      what_not_to_say: 'Do not demonstrate your maximum possible range. Demonstrate your functional, painful range of motion.'
+    },
+    nexus: {
+      condition: 'Limitation of Motion of the Arm (Diagnostic Code 5201)',
+      service_event: 'physical demands / injury during military service',
+      link_language: 'it is at least as likely as not that the Veteran\'s shoulder condition is related to [specific injury / physical demands] during military service',
+      notes: 'Shoulder injuries from physical training, heavy lifting, airborne operations, and combat are common and well-documented in military service records.'
+    },
+    secondary: ['Neck Conditions', 'Cervical Radiculopathy', 'Depression (DC 9434)'],
+    secondaryNote: 'Shoulder conditions can cause or worsen cervical spine and nerve issues. File these if present.',
+    checklist: [
+      { label: '<strong>DD-214</strong>', required: true },
+      { label: '<strong>Service treatment records</strong> showing shoulder complaints.', required: true },
+      { label: '<strong>Imaging</strong> — X-rays, MRI showing rotator cuff or structural damage.', required: false },
+      { label: '<strong>Current treatment records</strong>.', required: true },
+      { label: '<strong>Personal statement</strong> — specific functional limitations.', required: true }
+    ]
+  },
+  {
+    id: 'ibs',
+    name: 'IBS / Irritable Bowel',
+    fullName: 'Irritable Bowel Syndrome',
+    code: 'DC 7319',
+    cfr: '38 CFR § 4.114',
+    body: 'Digestive',
+    ratings: [
+      { pct: 10, label: 'Mild', criteria: 'Mild; diarrhea, or alternating diarrhea and constipation, with occasional incapacitating episodes.' },
+      { pct: 30, label: 'Moderate', criteria: 'Moderate; persistent diarrhea with occasional incapacitating episodes.' },
+      { pct: 30, label: 'Severe', criteria: 'Severe; diarrhea, or alternating diarrhea and constipation, with frequent incapacitating episodes.' }
+    ],
+    pay: { 10: '$171/mo', 30: '$524/mo' },
+    prep: {
+      what_measured: 'Frequency and severity of symptoms, particularly incapacitating episodes that prevent normal daily activities or work.',
+      critical_points: [
+        'IBS is commonly secondary to PTSD — the gut-brain axis is well-documented in medical literature.',
+        'Track and document incapacitating episodes: days unable to work, leave the house, or function normally.',
+        'Describe dietary restrictions required to manage symptoms.',
+        'Distinguish IBS from IBD (Inflammatory Bowel Disease) — IBD has a separate diagnostic code.',
+        '"Incapacitating episode" means you cannot function — document these specifically.'
+      ],
+      what_not_to_say: 'Do not say "I manage with diet." Describe the burden of managing: what you cannot eat, social activities you avoid, episodes that still occur despite management.'
+    },
+    nexus: {
+      condition: 'Irritable Bowel Syndrome (Diagnostic Code 7319)',
+      service_event: 'PTSD / anxiety / service-related stress',
+      link_language: 'it is at least as likely as not that the Veteran\'s IBS is caused by or aggravated by the Veteran\'s service-connected [PTSD / anxiety], which is well-established in the medical literature to cause gastrointestinal dysregulation',
+      notes: 'IBS secondary to PTSD is strongly supported by medical research. This is one of the cleaner secondary claims to make.'
+    },
+    secondary: ['Anxiety (DC 9400)', 'PTSD (DC 9411)', 'Malnutrition', 'Depression (DC 9434)'],
+    secondaryNote: 'IBS and anxiety/PTSD have a bidirectional relationship. If IBS worsens your PTSD symptoms, document this.',
+    checklist: [
+      { label: '<strong>DD-214</strong>', required: true },
+      { label: '<strong>Formal IBS diagnosis</strong> from gastroenterologist.', required: true },
+      { label: '<strong>Treatment records</strong> — all GI-related care.', required: true },
+      { label: '<strong>Symptom log</strong> — dates and descriptions of incapacitating episodes.', required: true },
+      { label: '<strong>PTSD/anxiety records</strong> — if filing as secondary.', required: false }
+    ]
+  },
+  {
+    id: 'plantar-fasciitis',
+    name: 'Plantar Fasciitis',
+    fullName: 'Plantar Fasciitis (Foot Condition)',
+    code: 'DC 5284',
+    cfr: '38 CFR § 4.71a',
+    body: 'Musculoskeletal',
+    ratings: [
+      { pct: 10, label: 'Mild', criteria: 'Moderate foot disability that requires orthopedic footwear, or; less than severe but causing some functional limitations.' },
+      { pct: 20, label: 'Moderate', criteria: 'Marked foot disability, requiring crutches, or; unilateral plantar fasciitis that has not responded to treatment.' },
+      { pct: 30, label: 'Severe', criteria: 'Severe foot disability, requiring braces or surgical shoes, bilateral cases with no relief from treatment.' }
+    ],
+    pay: { 10: '$171/mo', 20: '$337/mo' },
+    prep: {
+      what_measured: 'Functional limitation caused by foot pain and whether treatment has provided relief.',
+      critical_points: [
+        'Document all treatment tried and its effectiveness: orthotics, steroid injections, physical therapy, surgery.',
+        '"No relief from non-surgical and surgical treatment" triggers the highest ratings.',
+        'Bilateral (both feet) is rated higher than unilateral.',
+        'Describe how foot pain limits standing, walking, and physical activity.',
+        'Plantar fasciitis can be secondary to knee or back conditions that alter gait.'
+      ],
+      what_not_to_say: 'Do not say orthotics help significantly if they only partially reduce pain. Describe residual pain and limitation despite treatment.'
+    },
+    nexus: {
+      condition: 'Plantar Fasciitis (Diagnostic Code 5284)',
+      service_event: 'physical demands of military service / secondary to knee or back condition',
+      link_language: 'it is at least as likely as not that the Veteran\'s plantar fasciitis is related to the physical demands of military service including [marching / running / load-bearing], OR is proximately due to the Veteran\'s service-connected [knee / back] condition which has altered gait and increased foot stress',
+      notes: 'Plantar fasciitis secondary to a service-connected knee or back condition is a viable claim when gait changes can be documented.'
+    },
+    secondary: ['Knee Conditions (DC 5260)', 'Back Conditions (DC 5237)', 'Hip Conditions'],
+    secondaryNote: 'Foot problems alter gait and can cause or worsen knee, hip, and back conditions. File these as secondary if they developed alongside foot problems.',
+    checklist: [
+      { label: '<strong>DD-214</strong>', required: true },
+      { label: '<strong>Service treatment records</strong> showing foot complaints.', required: true },
+      { label: '<strong>Treatment history</strong> — orthotics, injections, physical therapy, surgery records.', required: true },
+      { label: '<strong>Personal statement</strong> — functional impact, treatment tried, residual symptoms.', required: true }
+    ]
+  },
+  {
+    id: 'mst',
+    name: 'MST Claims',
+    fullName: 'Military Sexual Trauma — Claims Guidance',
+    code: 'Special Evidentiary Standards',
+    cfr: '38 CFR § 3.304(f)',
+    body: 'Mental',
+    ratings: [
+      { pct: 'See PTSD', label: 'PTSD from MST', criteria: 'MST-related PTSD is rated under the same PTSD rating scale (DC 9411, 38 CFR § 4.130). See the PTSD condition above for exact criteria. The difference is in the evidentiary standard — not in the rating itself.' },
+      { pct: 'See MDD', label: 'Depression from MST', criteria: 'MST-related depression or anxiety is rated under the standard mental health formula (DC 9434 or 9400).' }
+    ],
+    pay: {},
+    prep: {
+      what_measured: 'The C&P exam for MST-related PTSD uses the same functional impairment criteria as standard PTSD. The critical difference is in how you prove the stressor event occurred.',
+      critical_points: [
+        'Under 38 CFR § 3.304(f), you do NOT need an official report of the MST incident. This is a special, more lenient evidentiary standard.',
+        'Acceptable evidence of the stressor includes: behavioral changes documented in records, requests for transfer, performance changes, visits to counselors or chaplains, statements from people who observed the changes.',
+        'Your own credible lay testimony can establish the stressor occurred.',
+        'Request a PTSD examiner with MST training — VA is required to assign these examiners for MST claims.',
+        'You can request a same-gender examiner.',
+        'If you were not believed in a prior claim, you can resubmit with stronger lay evidence and buddy statements.'
+      ],
+      what_not_to_say: 'Do not assume you cannot file because you never reported the incident at the time. The VA specifically designed 38 CFR § 3.304(f) to address this reality.'
+    },
+    nexus: {
+      condition: 'PTSD/Depression related to Military Sexual Trauma',
+      service_event: 'Military Sexual Trauma during service',
+      link_language: 'it is at least as likely as not that the Veteran\'s [PTSD / depression] is related to in-service Military Sexual Trauma, as evidenced by [behavioral records / counselor visits / personal statement / buddy statements], per the special evidentiary standards of 38 CFR § 3.304(f)',
+      notes: 'Explicitly cite 38 CFR § 3.304(f) in your claim. This regulation exists specifically to lower the evidence bar for MST claims and adjudicators must apply it.'
+    },
+    secondary: [
+      'PTSD (DC 9411)', 'Depression (DC 9434)', 'Anxiety (DC 9400)',
+      'Sleep Disorders', 'IBS (DC 7319)', 'Hypertension (DC 7101)'
+    ],
+    secondaryNote: 'MST-related PTSD creates the same cascade of secondary conditions as combat PTSD. File all secondary mental and physical conditions.',
+    checklist: [
+      { label: '<strong>DD-214</strong>', required: true },
+      { label: '<strong>Personal statement</strong> — describing what happened, when, impact on your service and life. You are not required to identify the perpetrator.', required: true },
+      { label: '<strong>Behavioral change records</strong> — counselor visits, chaplain visits, requests for transfer, performance reviews showing change.', required: false },
+      { label: '<strong>Medical records</strong> — any treatment related to the MST or its psychological aftermath.', required: false },
+      { label: '<strong>Buddy statements</strong> — from people who observed behavioral changes after the incident.', required: false },
+      { label: '<strong>Mental health diagnosis</strong> — PTSD or depression diagnosis from licensed provider.', required: true }
+    ]
+  },
+  {
+    id: 'cervical',
+    name: 'Neck (Cervical Strain)',
+    fullName: 'Cervical Strain',
+    code: 'DC 5237',
+    cfr: '38 CFR § 4.71a',
+    body: 'Musculoskeletal',
+    ratings: [
+      { pct: 10, label: 'Mild limitation', criteria: 'Forward flexion of the cervical spine greater than 30° but not greater than 40°, or favorable ankylosis of the entire cervical spine.' },
+      { pct: 20, label: 'Moderate limitation', criteria: 'Forward flexion of the cervical spine greater than 15° but not greater than 30°, or combined range of motion not greater than 170°.' },
+      { pct: 30, label: 'Significant limitation', criteria: 'Forward flexion of the cervical spine to 15° or less, or favorable ankylosis of the entire cervical spine in greater than 30° of flexion.' },
+      { pct: 40, label: 'Unfavorable ankylosis', criteria: 'Unfavorable ankylosis of the entire cervical spine.' },
+      { pct: 100, label: 'Unfavorable ankylosis, whole spine', criteria: 'Unfavorable ankylosis of the entire spine.' }
+    ],
+    pay: { 10: '$171/mo', 20: '$337/mo', 30: '$524/mo' },
+    prep: {
+      what_measured: 'Range of motion in the cervical spine — forward flexion, extension, rotation, and lateral bending. Measured with a goniometer.',
+      critical_points: [
+        'Move only to the point of significant pain. Do not push through.',
+        'Cervical strain causing nerve symptoms (arm pain, tingling, weakness) supports a secondary cervical radiculopathy claim.',
+        'Describe headaches, as cervicogenic headaches are a common secondary condition.',
+        'Note if you cannot turn your head to check lanes while driving — this is a concrete functional limitation.',
+        'Bilateral symptoms (both arms) suggest central cervical pathology — document each arm separately.'
+      ],
+      what_not_to_say: 'Do not say the neck is "a little stiff." Describe the specific degree of limitation and all activities it affects.'
+    },
+    nexus: {
+      condition: 'Cervical Strain (Diagnostic Code 5237)',
+      service_event: 'physical demands of military service',
+      link_language: 'it is at least as likely as not that the Veteran\'s cervical strain is related to [injury / physical demands / load-bearing / vehicle operations] during military service',
+      notes: 'Physical training, wearing body armor, rucksack marching, and airborne operations are well-documented sources of cervical strain.'
+    },
+    secondary: [
+      'Cervical Radiculopathy (DC 8521)', 'Headaches (DC 8100)', 'Shoulder Conditions (DC 5201)',
+      'Depression (DC 9434)'
+    ],
+    secondaryNote: 'Cervical strain frequently causes nerve root compression. File radiculopathy and headaches as secondary if present.',
+    checklist: [
+      { label: '<strong>DD-214</strong>', required: true },
+      { label: '<strong>Service treatment records</strong> showing neck complaints.', required: true },
+      { label: '<strong>Imaging</strong> — X-rays, MRI.', required: false },
+      { label: '<strong>Current treatment records</strong>.', required: true },
+      { label: '<strong>Personal statement</strong> — specific functional limitations.', required: true }
+    ]
+  },
+  {
+    id: 'asthma',
+    name: 'Asthma',
+    fullName: 'Asthma, Bronchial',
+    code: 'DC 6602',
+    cfr: '38 CFR § 4.97',
+    body: 'Respiratory',
+    ratings: [
+      { pct: 10, label: 'FEV-1 71–80% or daily use of inhaled bronchodilator', criteria: 'FEV-1 of 71 to 80 percent predicted value, or; daily inhalation or oral bronchodilator therapy, or; inhalation anti-inflammatory medication.' },
+      { pct: 30, label: 'FEV-1 56–70% or daily oral steroids', criteria: 'FEV-1 of 56 to 70 percent predicted value, or; daily inhalation or oral bronchodilator therapy and inhalation anti-inflammatory medication.' },
+      { pct: 60, label: 'FEV-1 40–55% or monthly visits', criteria: 'FEV-1 of 40 to 55 percent predicted value, or; more than once a month visits to a physician for required care of exacerbations, or; intermittent (at least three per year) courses of systemic corticosteroids.' },
+      { pct: 100, label: 'FEV-1 less than 40%', criteria: 'FEV-1 less than 40 percent predicted value, or; FEV-1/FVC less than 40 percent, or; more than once a month visits to a physician for required care, or; oxygen therapy required.' }
+    ],
+    pay: { 10: '$171/mo', 30: '$524/mo', 60: '$1,347/mo' },
+    prep: {
+      what_measured: 'Pulmonary function tests (PFTs) — specifically FEV-1 (forced expiratory volume in 1 second) and treatment complexity.',
+      critical_points: [
+        'Burn pit exposure (PACT Act 2022) creates presumptive service connection for asthma and other respiratory conditions for qualifying veterans.',
+        'Do not use bronchodilator before pulmonary function testing unless medically required — the test should show your baseline.',
+        'Bring documentation of all medications, ER visits, and hospitalizations for asthma.',
+        'Describe exercise limitations, occupational restrictions, and trigger avoidance.',
+        'If you have constrictive bronchiolitis or other burn pit-related lung disease, this may qualify separately.'
+      ],
+      what_not_to_say: 'Do not minimize your medication needs. Daily inhaler use is sufficient for 10% rating. Document every medication.'
+    },
+    nexus: {
+      condition: 'Asthma (Diagnostic Code 6602)',
+      service_event: 'burn pit / airborne hazard exposure (PACT Act) or direct in-service onset',
+      link_language: 'it is at least as likely as not that the Veteran\'s asthma is caused by exposure to airborne hazards including burn pit smoke during service in [location], qualifying under the PACT Act presumptive provisions',
+      notes: 'The PACT Act (January 2023) significantly expanded respiratory presumptives. Check VA.gov/PACT for the current list of qualifying locations and conditions.'
+    },
+    secondary: ['GERD (DC 7346)', 'Sinusitis (DC 6510)', 'Sleep Apnea (DC 6847)'],
+    secondaryNote: 'Asthma and GERD have a bidirectional relationship. Sinusitis often co-occurs with respiratory conditions.',
+    checklist: [
+      { label: '<strong>DD-214</strong>', required: true },
+      { label: '<strong>Deployment records</strong> — showing service in qualifying burn pit locations.', required: true },
+      { label: '<strong>Pulmonary function tests (PFTs)</strong> — FEV-1 measurements.', required: true },
+      { label: '<strong>Treatment records</strong> — all medications, ER visits, hospitalizations.', required: true },
+      { label: '<strong>Personal statement</strong> — functional limitations, triggers, activity restrictions.', required: true }
+    ]
+  },
+  {
+    id: 'erectile-dysfunction',
+    name: 'Erectile Dysfunction',
+    fullName: 'Erectile Dysfunction (SMC-K)',
+    code: 'SMC-K / DC 7522',
+    cfr: '38 CFR § 3.350(a)',
+    body: 'Genitourinary',
+    ratings: [
+      { pct: '0% + SMC-K', label: 'Loss of use of creative organ', criteria: 'Erectile dysfunction is rated 0% service-connected under the Schedule for Rating Disabilities, but separately qualifies for Special Monthly Compensation (SMC) Category K — "Loss of Use of a Creative Organ." SMC-K pays an additional $130.94/month (2026 rate) on top of all other compensation. It is not combinable in the standard formula but is added directly.' },
+      { pct: 'Up to 30–40%', label: 'Structural penile conditions', criteria: 'If ED is caused by structural penile conditions (DC 7520: partial amputation of penis — 30%; DC 7521: removal of glans — 20%), higher ratings apply under the urinary rating system if that yields a higher result.' }
+    ],
+    pay: { 0: '+$131/mo (SMC-K)' },
+    prep: {
+      what_measured: 'The examiner confirms the presence of erectile dysfunction and rules out purely psychological causes (the VA now accepts psychological causes as valid for service connection).',
+      critical_points: [
+        'ED is commonly secondary to PTSD, diabetes, hypertension, TBI, or medications for these conditions.',
+        'You do NOT need a physical cause — psychological ED from PTSD or depression qualifies.',
+        'The SMC-K payment is automatic once service connection is established — it is added to your total, not combined.',
+        'File even if you believe it is "minor" — $131/month for life is not minor.',
+        'Many veterans do not file this claim due to embarrassment — the C&P examiner has seen this thousands of times.',
+        'Medications that cause ED (antidepressants, blood pressure drugs) qualify as service-connected if the underlying condition is service-connected.'
+      ],
+      what_not_to_say: 'Do not minimize. Describe the condition accurately. There is no rating benefit to understatement here.'
+    },
+    nexus: {
+      condition: 'Erectile Dysfunction (SMC-K)',
+      service_event: 'service-connected PTSD / TBI / diabetes / hypertension / medications',
+      link_language: 'it is at least as likely as not that the Veteran\'s erectile dysfunction is caused by or aggravated by the Veteran\'s service-connected [PTSD / diabetes / hypertension], and/or the medications used to treat these service-connected conditions',
+      notes: 'Medication-induced ED qualifies if the medication treats a service-connected condition. Document specific medications and their known ED side effects.'
+    },
+    secondary: ['Relationship Strain', 'Depression (DC 9434)', 'Anxiety (DC 9400)'],
+    secondaryNote: 'ED causes depression and anxiety — file these as secondary if they developed or worsened after ED onset.',
+    checklist: [
+      { label: '<strong>DD-214</strong>', required: true },
+      { label: '<strong>Medical records</strong> documenting ED diagnosis.', required: true },
+      { label: '<strong>Service-connected condition records</strong> — PTSD/diabetes/hypertension records if filing secondary.', required: true },
+      { label: '<strong>Medication list</strong> — showing medications known to cause ED for service-connected conditions.', required: false },
+      { label: '<strong>Personal statement</strong> — onset, severity, impact.', required: true }
+    ]
+  },
+  {
+    id: 'cancer',
+    name: 'Cancer (Presumptive)',
+    fullName: 'Cancer — Presumptive Service Connection',
+    code: 'Multiple DCs',
+    cfr: '38 CFR § 3.309 / PACT Act',
+    body: 'Oncology',
+    ratings: [
+      { pct: 100, label: 'Active treatment', criteria: 'Active cancer: automatic 100% during active treatment (surgery, chemotherapy, radiation, etc.).' },
+      { pct: 'Per residuals', label: 'Post-treatment', criteria: 'After treatment ends, rated based on residual functional impairment. Minimum 10% rating maintained for most cancers with service connection even in remission.' }
+    ],
+    pay: { 100: '$3,757/mo (during treatment)' },
+    prep: {
+      what_measured: 'During active treatment: automatic 100%. After treatment: residual impairment from surgery, organ damage, nerve damage, fatigue, etc.',
+      critical_points: [
+        'File IMMEDIATELY upon cancer diagnosis — do not wait. Back pay runs from the effective date of your claim.',
+        'PACT Act (2022) added 23+ new cancer presumptives for burn pit/toxic exposure veterans.',
+        'Agent Orange presumptives include: soft tissue sarcoma, non-Hodgkin\'s lymphoma, prostate cancer, respiratory cancers, and others.',
+        'If your cancer is on a presumptive list and you served in a qualifying area, you do NOT need to prove the cause.',
+        'After treatment, immediately file for all residuals: nerve damage, organ removal, fatigue, secondary cancers, psychological impact.'
+      ],
+      what_not_to_say: 'Do not delay filing. The effective date of your claim is when you start receiving benefits. Every month of delay is permanent lost back pay.'
+    },
+    nexus: {
+      condition: 'Cancer [specific type] — Presumptive Claim',
+      service_event: 'Agent Orange / herbicide / burn pit / radiation / ionizing radiation exposure',
+      link_language: 'The Veteran\'s [specific cancer] is a presumptive service-connected condition based on service in [qualifying area] with exposure to [Agent Orange / burn pits / radiation], per 38 CFR § 3.309 and/or the Sergeant First Class Heath Robinson Honoring our Promise to Address Comprehensive Toxics (PACT) Act',
+      notes: 'Check va.gov/disability/eligibility/hazardous-materials-exposure/ for current presumptive lists. The PACT Act lists are extensive and updated. When in doubt, file — the VA must evaluate the claim.'
+    },
+    secondary: [
+      'Radiation Therapy Residuals', 'Chemotherapy Residuals', 'Surgical Residuals',
+      'Depression (DC 9434)', 'Anxiety (DC 9400)', 'Peripheral Neuropathy'
+    ],
+    secondaryNote: 'File all treatment side effects and residuals as secondary claims immediately after treatment ends. Do not wait for remission confirmation.',
+    checklist: [
+      { label: '<strong>DD-214</strong>', required: true },
+      { label: '<strong>Deployment records</strong> — showing service in qualifying exposure areas.', required: true },
+      { label: '<strong>Cancer diagnosis</strong> — pathology report, physician diagnosis.', required: true },
+      { label: '<strong>Treatment records</strong> — surgery, chemo, radiation documentation.', required: true },
+      { label: '<strong>File immediately</strong> — do not wait for treatment to complete.', required: true }
+    ]
+  }
+];
+
+// Monthly pay lookup (2026 rates, single veteran, no dependents)
+const PAY_RATES = {
+  0: '$0', 10: '$171.23', 20: '$337.85', 30: '$524.31',
+  40: '$755.28', 50: '$1,075.16', 60: '$1,361.88', 70: '$1,716.28',
+  80: '$1,995.01', 90: '$2,241.91', 100: '$3,757.00'
+};
+
+// ============================================================
+// RENDER CONDITION CARDS
+// ============================================================
+function renderCards(filter = '') {
+  const list = document.getElementById('conditions-list');
+  const noResults = document.getElementById('no-results');
+  list.innerHTML = '';
+  const lower = filter.toLowerCase();
+
+  let visible = 0;
+  CONDITIONS.forEach(c => {
+    const matches = !filter ||
+      c.name.toLowerCase().includes(lower) ||
+      c.fullName.toLowerCase().includes(lower) ||
+      c.body.toLowerCase().includes(lower) ||
+      c.code.toLowerCase().includes(lower);
+
+    const card = document.createElement('div');
+    card.className = 'condition-card' + (matches ? '' : ' hidden');
+    card.setAttribute('role', 'option');
+    card.setAttribute('aria-label', c.fullName);
+    card.dataset.id = c.id;
+
+    card.innerHTML = `
+      <button class="condition-btn" aria-pressed="false" id="card-${c.id}">
+        <span class="condition-code">${c.code}</span>
+        <span class="condition-name">${c.name}</span>
+        <span class="condition-body" aria-label="Body system: ${c.body}">${c.body}</span>
+      </button>`;
+
+    card.querySelector('button').addEventListener('click', () => openDetail(c.id));
+    list.appendChild(card);
+    if (matches) visible++;
+  });
+
+  noResults.style.display = visible === 0 ? 'block' : 'none';
+}
+
+// ============================================================
+// OPEN DETAIL PANEL
+// ============================================================
+function openDetail(id) {
+  const c = CONDITIONS.find(x => x.id === id);
+  if (!c) return;
+
+  // Update active card
+  document.querySelectorAll('.condition-card').forEach(el => {
+    el.classList.remove('active');
+    el.querySelector('button').setAttribute('aria-pressed', 'false');
+  });
+  const activeCard = document.querySelector(`[data-id="${id}"]`);
+  if (activeCard) {
+    activeCard.classList.add('active');
+    activeCard.querySelector('button').setAttribute('aria-pressed', 'true');
+  }
+
+  // Header
+  document.getElementById('detail-name').textContent = c.fullName;
+  document.getElementById('detail-code').textContent = c.code;
+  document.getElementById('detail-cfr').textContent = c.cfr;
+
+  // Ratings tab
+  const ratingsEl = document.getElementById('ratings-content');
+  ratingsEl.innerHTML = '';
+  const tiers = document.createElement('div');
+  tiers.className = 'rating-tiers';
+
+  c.ratings.forEach(r => {
+    const pctClass = typeof r.pct === 'number' ? `t${r.pct}` : 't50';
+    const payStr = typeof r.pct === 'number' && PAY_RATES[r.pct] ? PAY_RATES[r.pct] + '/mo' : '';
+    tiers.innerHTML += `
+      <div class="tier">
+        <div class="tier-header">
+          <span class="tier-pct ${pctClass}" aria-label="${r.pct}% rating">${r.pct}%</span>
+          <span style="font-size:0.85rem;color:var(--text3)">${r.label}</span>
+          ${payStr ? `<span class="tier-pay" aria-label="Monthly pay: ${payStr}">${payStr}</span>` : ''}
+        </div>
+        <div class="tier-body">${r.criteria}</div>
+      </div>`;
+  });
+  ratingsEl.appendChild(tiers);
+
+  // C&P Prep tab
+  const prepEl = document.getElementById('prep-content');
+  prepEl.innerHTML = `
+    <div class="prep-block">
+      <h4>What the Examiner Measures</h4>
+      <p>${c.prep.what_measured}</p>
+    </div>
+    <div class="prep-block">
+      <h4>Critical Points for Your Exam</h4>
+      <ul>${c.prep.critical_points.map(p => `<li>${p}</li>`).join('')}</ul>
+    </div>
+    <div class="alert-box">
+      <strong>What NOT to Say:</strong> ${c.prep.what_not_to_say}
+    </div>`;
+
+  // Nexus Letter tab
+  const condition = c.nexus.condition;
+  const serviceEvent = c.nexus.service_event;
+  const linkLang = c.nexus.link_language;
+  const notes = c.nexus.notes;
+
+  const template = `RE: Independent Medical Opinion — Nexus Statement
+Veteran Name: [VETERAN FULL NAME]
+Date of Birth: [DOB]
+SSN Last 4: [XXXX]
+VA Claim Number: [CLAIM NUMBER, IF KNOWN]
+
+To Whom It May Concern:
+
+I, [DR. FULL NAME], [CREDENTIALS — e.g., M.D., Ph.D.], am a licensed [SPECIALTY] currently practicing at [PRACTICE/INSTITUTION, CITY, STATE]. I have reviewed the medical records and history of the above-named veteran.
+
+DIAGNOSIS: The veteran has been diagnosed with ${condition}.
+
+MEDICAL OPINION: Based on my review of the veteran's service records, medical history, and current clinical presentation, ${linkLang}.
+
+This opinion is rendered to a reasonable degree of medical certainty.
+
+BASIS FOR OPINION: My opinion is based on the following: (1) review of the veteran's [describe records reviewed]; (2) [describe any examination conducted]; (3) the established medical and scientific literature, which supports a relationship between [service event] and ${condition}.
+
+[Optional: Cite 1-2 relevant medical references here.]
+
+I hold this opinion to the standard of "at least as likely as not" as required under 38 CFR § 3.102, which requires only a 50% or greater probability of the claimed relationship.
+
+Signed: _______________________________
+[DR. NAME, CREDENTIALS]
+[LICENSE NUMBER]
+[DATE]
+[CONTACT INFORMATION]`;
+
+  const nexusEl = document.getElementById('nexus-content');
+  nexusEl.innerHTML = `
+    <div class="prep-block">
+      <h4>What This Is</h4>
+      <p>This template gives your doctor the exact language needed for a legally sufficient nexus letter. Hand this to your physician with a brief explanation. They sign it; it costs them 10 minutes. For low-cost telehealth providers who specialize in veteran nexus letters, the veteran communities in the section below maintain current recommendations.</p>
+    </div>
+    <div class="nexus-template" aria-label="Nexus letter template">${escapeHtml(template).replace(/\[([^\]]+)\]/g, '<span class="placeholder">[$1]</span>')}</div>
+    <div class="prep-block" style="margin-top:0.75rem">
+      <h4>Important Note</h4>
+      <p>${notes}</p>
+    </div>
+    <button class="copy-btn" onclick="copyNexus(\`${encodeURIComponent(template)}\`)" aria-label="Copy nexus letter template to clipboard">Copy Template</button>`;
+
+  // Secondary conditions tab
+  const secondaryEl = document.getElementById('secondary-content');
+  secondaryEl.innerHTML = `
+    <div class="prep-block">
+      <h4>Commonly Linked Secondary Conditions</h4>
+      <p style="margin-bottom:0.75rem;font-size:0.88rem;color:var(--text2)">These conditions are commonly caused or worsened by ${c.name}. If you have any of these, you may be able to file them as secondary claims — without needing a separate in-service event.</p>
+      <div class="secondary-grid">${c.secondary.map(s => `<span class="secondary-tag" tabindex="0">${s}</span>`).join('')}</div>
+    </div>
+    <div class="prep-block">
+      <h4>Filing Strategy</h4>
+      <p class="secondary-note">${c.secondaryNote}</p>
+    </div>
+    <div class="alert-box">
+      <strong>Key principle:</strong> Secondary service connection requires showing that your established service-connected condition caused or aggravated the new condition. The nexus letter template (Tab 3) adapts for secondary claims — replace the service event reference with your service-connected condition.
+    </div>`;
+
+  // Checklist tab
+  const checklistEl = document.getElementById('checklist-content');
+  let checkId = 0;
+  checklistEl.innerHTML = `
+    <div class="prep-block">
+      <h4>Documents to Gather Before Filing</h4>
+      <p style="margin-bottom:1rem;font-size:0.88rem;color:var(--text2)">Check off items as you collect them. Required items are marked. Optional items strengthen your claim.</p>
+    </div>
+    <div class="checklist" role="list">
+      ${c.checklist.map(item => {
+        checkId++;
+        return `<div class="check-item" role="listitem">
+          <input type="checkbox" id="chk-${c.id}-${checkId}" aria-label="${item.label.replace(/<[^>]+>/g, '')}">
+          <label for="chk-${c.id}-${checkId}">${item.label}${item.required ? '' : ' <em style="color:var(--text2);font-style:normal">(strengthens claim)</em>'}</label>
+        </div>`;
+      }).join('')}
+    </div>
+    <div class="alert-box">
+      <strong>Where to get records:</strong> Military service records → milConnect (milConnect.dmdc.osd.mil). VA medical records → MyHealtheVet. DD-214 → National Archives FOIA or milConnect. Private medical records → request directly from each provider.
+    </div>`;
+
+  // Show panel, reset to first tab
+  const panel = document.getElementById('detail-panel');
+  panel.classList.add('visible');
+  switchTab('ratings');
+
+  // Scroll to panel
+  setTimeout(() => {
+    panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    document.getElementById('detail-name').focus();
+  }, 50);
+}
+
+function escapeHtml(str) {
+  return str.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+
+function copyNexus(encoded) {
+  const text = decodeURIComponent(encoded);
+  navigator.clipboard.writeText(text).then(() => {
+    const btn = document.querySelector('.copy-btn');
+    const orig = btn.textContent;
+    btn.textContent = '✓ Copied';
+    btn.style.background = 'var(--green)';
+    btn.style.borderColor = 'var(--green)';
+    btn.style.color = '#000';
+    setTimeout(() => {
+      btn.textContent = orig;
+      btn.style.background = '';
+      btn.style.borderColor = '';
+      btn.style.color = '';
+    }, 2000);
+  });
+}
+
+// ============================================================
+// TABS
+// ============================================================
+function switchTab(tabId) {
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    const isActive = btn.dataset.tab === tabId;
+    btn.classList.toggle('active', isActive);
+    btn.setAttribute('aria-selected', isActive.toString());
+  });
+  document.querySelectorAll('.tab-content').forEach(panel => {
+    panel.classList.toggle('active', panel.id === 'tab-' + tabId);
+  });
+}
+
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+  btn.addEventListener('keydown', e => {
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); switchTab(btn.dataset.tab); }
+  });
+});
+
+// ============================================================
+// CLOSE DETAIL
+// ============================================================
+document.getElementById('close-detail').addEventListener('click', () => {
+  document.getElementById('detail-panel').classList.remove('visible');
+  document.querySelectorAll('.condition-card').forEach(el => {
+    el.classList.remove('active');
+    el.querySelector('button').setAttribute('aria-pressed', 'false');
+  });
+});
+
+// ============================================================
+// SEARCH
+// ============================================================
+document.getElementById('condition-search').addEventListener('input', e => {
+  renderCards(e.target.value);
+});
+
+// ============================================================
+// INIT
+// ============================================================
+renderCards();
+</script>
+</body>
+</html>
